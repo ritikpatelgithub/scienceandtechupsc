@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Science & Technology UPSC | Master S&T for Civil Services</title>
+<meta name="description" content="Master Science & Technology for UPSC with comprehensive notes, diagrams, PYQs, quizzes and progress tracking. Covers Space, Biotech, AI, Defence, Energy and more." />
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<style>
+/* ── Home-specific styles ── */
+.hero {
+  min-height: 100vh; display: flex; align-items: center;
+  background: linear-gradient(135deg, var(--bg) 0%, var(--bg-alt) 60%, #ede9fe 100%);
+  position: relative; overflow: hidden; padding-top: 80px;
+}
+body.dark .hero { background: linear-gradient(135deg, var(--bg) 0%, var(--bg-alt) 60%, #1e1040 100%); }
+.hero-bg-grid {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(99,102,241,.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99,102,241,.06) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+.hero-content { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.4rem 1.1rem; border-radius: 50px;
+  background: var(--accent-glow); border: 1px solid var(--border-strong);
+  color: var(--accent-light); font-size: 0.8rem; font-weight: 600;
+  margin-bottom: 1.5rem; animation: fadeInUp 0.6s ease;
+}
+.hero-title {
+  font-size: clamp(2.5rem, 5.5vw, 4.2rem);
+  line-height: 1.1; margin-bottom: 1.25rem;
+  animation: fadeInUp 0.6s 0.1s ease both;
+}
+.hero-desc {
+  font-size: 1.1rem; max-width: 520px; margin-bottom: 2rem;
+  animation: fadeInUp 0.6s 0.2s ease both;
+}
+.hero-ctas {
+  display: flex; gap: 1rem; flex-wrap: wrap;
+  animation: fadeInUp 0.6s 0.3s ease both;
+}
+.hero-stats {
+  display: flex; gap: 2rem; margin-top: 2.5rem;
+  animation: fadeInUp 0.6s 0.4s ease both;
+}
+.hero-stat strong { display: block; font-size: 1.6rem; font-weight: 800; color: var(--text); }
+.hero-stat span { font-size: 0.82rem; color: var(--text-muted); }
+
+/* Animated visual */
+.hero-visual {
+  position: relative; height: 480px;
+  animation: fadeInUp 0.6s 0.2s ease both;
+}
+.orbit-ring {
+  position: absolute; border-radius: 50%;
+  border: 1px dashed rgba(124,58,237,0.3);
+  animation: spin-slow linear infinite;
+}
+.orbit-1 { width: 300px; height: 300px; top: 50%; left: 50%; transform: translate(-50%,-50%); animation-duration: 20s; }
+.orbit-2 { width: 420px; height: 420px; top: 50%; left: 50%; transform: translate(-50%,-50%); animation-duration: 35s; animation-direction: reverse; }
+.orbit-3 { width: 540px; height: 540px; top: 50%; left: 50%; transform: translate(-50%,-50%); animation-duration: 50s; }
+.orbit-dot {
+  position: absolute; width: 12px; height: 12px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-light), var(--accent));
+  box-shadow: 0 0 16px var(--accent-glow);
+  top: 0; left: 50%; transform: translateX(-50%) translateY(-6px);
+}
+.center-sphere {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  width: 140px; height: 140px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-light), var(--accent), var(--neon));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3.5rem; box-shadow: 0 0 60px var(--accent-glow), 0 0 120px var(--primary-glow);
+  animation: float 4s ease-in-out infinite;
+}
+.floating-card {
+  position: absolute; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 14px;
+  padding: 0.85rem 1.1rem; backdrop-filter: blur(12px);
+  display: flex; align-items: center; gap: 0.6rem;
+  font-size: 0.82rem; font-weight: 600; white-space: nowrap;
+  box-shadow: var(--shadow-md); animation: float 4s ease-in-out infinite;
+}
+.fc-1 { top: 8%; left: 5%; animation-delay: 0s; }
+.fc-2 { top: 12%; right: 0%; animation-delay: 1s; }
+.fc-3 { bottom: 20%; left: 0%; animation-delay: 2s; }
+.fc-4 { bottom: 8%; right: 5%; animation-delay: 0.5s; }
+.fc-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; color: #fff; flex-shrink: 0; }
+
+/* Features */
+.features-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.25rem; }
+.feature-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.75rem 1.5rem;
+  text-align: center; backdrop-filter: blur(12px);
+  transition: all var(--transition);
+}
+.feature-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--border-strong); }
+.feature-icon {
+  width: 60px; height: 60px; border-radius: 18px; margin: 0 auto 1.1rem;
+  display: flex; align-items: center; justify-content: center; font-size: 1.6rem;
+}
+.feature-card h4 { margin-bottom: 0.5rem; }
+.feature-card p { font-size: 0.85rem; }
+
+/* Topic grid */
+.topics-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.25rem; }
+.topic-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.5rem;
+  display: flex; align-items: center; gap: 1rem;
+  cursor: pointer; text-decoration: none; color: var(--text);
+  transition: all var(--transition); position: relative; overflow: hidden;
+}
+.topic-card::after {
+  content:''; position:absolute; right:-20px; bottom:-20px;
+  width: 80px; height: 80px; border-radius: 50%;
+  background: var(--accent-glow); transition: all var(--transition);
+}
+.topic-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--border-strong); }
+.topic-card:hover::after { transform: scale(3); }
+.topic-icon { width: 48px; height: 48px; border-radius: 12px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; color: #fff; position: relative; z-index: 1; }
+.topic-card-text { position: relative; z-index: 1; }
+.topic-card-text h4 { font-size: 0.95rem; margin-bottom: 0.25rem; }
+.topic-card-text p { font-size: 0.78rem; color: var(--text-muted); }
+
+/* Stats strip */
+.stats-strip {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  padding: 3rem 0;
+}
+.stats-strip-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 2rem; text-align: center; }
+.strip-stat { color: #fff; }
+.strip-stat .num { font-size: 2.4rem; font-weight: 800; font-family: var(--font-display); }
+.strip-stat .lbl { font-size: 0.85rem; opacity: 0.85; margin-top: 0.25rem; }
+
+/* PYQ Section */
+.pyq-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.5rem;
+  border-left: 4px solid var(--accent); transition: all var(--transition);
+}
+.pyq-card:hover { box-shadow: var(--shadow-md); }
+.pyq-year { font-size: 0.75rem; font-weight: 700; color: var(--accent-light); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.5rem; }
+.pyq-q { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.5rem; }
+.pyq-ans { font-size: 0.83rem; color: var(--text-muted); }
+
+@media (max-width: 1024px) {
+  .features-grid, .topics-grid { grid-template-columns: repeat(2,1fr); }
+  .stats-strip-grid { grid-template-columns: repeat(3,1fr); }
+}
+@media (max-width: 768px) {
+  .hero-content { grid-template-columns: 1fr; }
+  .hero-visual { display: none; }
+  .features-grid, .topics-grid { grid-template-columns: 1fr 1fr; }
+  .stats-strip-grid { grid-template-columns: repeat(2,1fr); }
+  .hero-stats { flex-wrap: wrap; gap: 1.25rem; }
+}
+@media (max-width: 480px) {
+  .features-grid, .topics-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAVBAR ══ -->
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon"><i class="fa-solid fa-atom"></i></div>
+      <span>Sci<span class="accent">Tech</span> UPSC</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="basics.html">Basics</a>
+      <a href="space.html">Space</a>
+      <a href="biotech.html">Biotech</a>
+      <a href="it.html">IT & AI</a>
+      <a href="defence.html">Defence</a>
+      <a href="energy.html">Energy</a>
+      <a href="quiz.html">Quiz</a>
+      <a href="progress.html">Progress</a>
+    </div>
+    <div class="nav-actions">
+      <div class="nav-search-wrap">
+        <i class="fa-solid fa-search nav-search-icon"></i>
+        <input class="nav-search search-trigger" type="text" placeholder="Search topics… (Ctrl+K)" readonly />
+      </div>
+      <button class="btn-icon theme-toggle" aria-label="Toggle theme">
+        <i class="fa-solid fa-moon theme-icon"></i>
+      </button>
+      <button class="btn-icon hamburger" aria-label="Menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu">
+  <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+  <a href="basics.html"><i class="fa-solid fa-flask"></i> Basics of Science</a>
+  <a href="space.html"><i class="fa-solid fa-rocket"></i> Space Technology</a>
+  <a href="biotech.html"><i class="fa-solid fa-dna"></i> Biotechnology</a>
+  <a href="it.html"><i class="fa-solid fa-microchip"></i> IT & AI</a>
+  <a href="robotics.html"><i class="fa-solid fa-robot"></i> Robotics</a>
+  <a href="nano.html"><i class="fa-solid fa-atom"></i> Nanotechnology</a>
+  <a href="defence.html"><i class="fa-solid fa-shield-halved"></i> Defence</a>
+  <a href="energy.html"><i class="fa-solid fa-bolt"></i> Energy</a>
+  <a href="health.html"><i class="fa-solid fa-heart-pulse"></i> Health</a>
+  <a href="environment.html"><i class="fa-solid fa-leaf"></i> Environment</a>
+  <a href="current.html"><i class="fa-solid fa-newspaper"></i> Current S&T</a>
+  <a href="quiz.html"><i class="fa-solid fa-circle-question"></i> Quiz</a>
+  <a href="notes.html"><i class="fa-solid fa-book-open"></i> Notes</a>
+  <a href="progress.html"><i class="fa-solid fa-chart-bar"></i> Progress</a>
+</div>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="container" style="position:relative;z-index:1;width:100%">
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-badge">
+          <i class="fa-solid fa-star"></i> UPSC Prelims & Mains Preparation
+        </div>
+        <h1 class="hero-title">
+          Master <span class="gradient-text">Science & Technology</span> for UPSC
+        </h1>
+        <p class="hero-desc">
+          India's most comprehensive S&T learning platform — structured notes, annotated diagrams, PYQs, quizzes and progress tracking for every aspirant.
+        </p>
+        <div class="hero-ctas">
+          <a href="basics.html" class="btn btn-primary">
+            <i class="fa-solid fa-rocket"></i> Start Learning
+          </a>
+          <a href="quiz.html" class="btn btn-outline">
+            <i class="fa-solid fa-circle-question"></i> Take a Quiz
+          </a>
+          <button class="btn btn-outline search-trigger" style="gap:0.4rem">
+            <i class="fa-solid fa-search"></i> Search Topics
+          </button>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <strong class="gradient-text" data-count="11">0</strong>
+            <span>Core Topics</span>
+          </div>
+          <div class="hero-stat">
+            <strong class="gradient-text" data-count="200">0</strong>
+            <span>PYQs Covered</span>
+          </div>
+          <div class="hero-stat">
+            <strong class="gradient-text" data-count="150">0</strong>
+            <span>MCQs Available</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Animated Visual -->
+      <div class="hero-visual">
+        <div class="orbit-ring orbit-1"><div class="orbit-dot"></div></div>
+        <div class="orbit-ring orbit-2"><div class="orbit-dot" style="background:linear-gradient(135deg,var(--neon),var(--accent))"></div></div>
+        <div class="orbit-ring orbit-3"><div class="orbit-dot" style="background:linear-gradient(135deg,var(--warning),var(--danger))"></div></div>
+        <div class="center-sphere">🔬</div>
+        <div class="floating-card fc-1">
+          <div class="fc-icon" style="background:linear-gradient(135deg,#1e3a8a,#7c3aed)">🛰️</div>
+          <div>
+            <div style="color:var(--text)">Chandrayaan-3</div>
+            <div style="color:var(--text-muted);font-size:0.72rem">Soft Landing ✓</div>
+          </div>
+        </div>
+        <div class="floating-card fc-2">
+          <div class="fc-icon" style="background:linear-gradient(135deg,#10b981,#06b6d4)">🧬</div>
+          <div>
+            <div style="color:var(--text)">CRISPR Technology</div>
+            <div style="color:var(--text-muted);font-size:0.72rem">Gene Editing</div>
+          </div>
+        </div>
+        <div class="floating-card fc-3">
+          <div class="fc-icon" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">⚛️</div>
+          <div>
+            <div style="color:var(--text)">Nuclear Energy</div>
+            <div style="color:var(--text-muted);font-size:0.72rem">3-Stage Programme</div>
+          </div>
+        </div>
+        <div class="floating-card fc-4">
+          <div class="fc-icon" style="background:linear-gradient(135deg,#7c3aed,#06b6d4)">🤖</div>
+          <div>
+            <div style="color:var(--text)">AI & Robotics</div>
+            <div style="color:var(--text-muted);font-size:0.72rem">Digital India</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ STATS STRIP ══ -->
+<div class="stats-strip">
+  <div class="container">
+    <div class="stats-strip-grid">
+      <div class="strip-stat reveal">
+        <div class="num" data-count="11">0</div>
+        <div class="lbl">Core S&T Topics</div>
+      </div>
+      <div class="strip-stat reveal reveal-delay-1">
+        <div class="num" data-count="200">0</div>
+        <div class="lbl">Previous Year Questions</div>
+      </div>
+      <div class="strip-stat reveal reveal-delay-2">
+        <div class="num" data-count="150">0</div>
+        <div class="lbl">Practice MCQs</div>
+      </div>
+      <div class="strip-stat reveal reveal-delay-3">
+        <div class="num" data-count="50">0</div>
+        <div class="lbl">Diagrams & Flowcharts</div>
+      </div>
+      <div class="strip-stat reveal reveal-delay-4">
+        <div class="num" data-count="100">0</div>
+        <div class="lbl">% Free Forever</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FEATURES ══ -->
+<section class="section" style="background:var(--bg)">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="tag">Why SciTech UPSC?</div>
+      <h2>Everything You Need to <span class="gradient-text">Ace S&T</span></h2>
+      <p>A complete ecosystem for learning Science & Technology — from basics to advanced topics, all designed for UPSC aspirants.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon" style="background:linear-gradient(135deg,rgba(59,95,212,0.15),rgba(124,58,237,0.15))">
+          <i class="fa-solid fa-diagram-project" style="color:var(--accent)"></i>
+        </div>
+        <h4>Visual Diagrams</h4>
+        <p>Complex concepts made simple with annotated diagrams, flowcharts, and mind maps</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="feature-icon" style="background:linear-gradient(135deg,rgba(6,182,212,0.15),rgba(16,185,129,0.15))">
+          <i class="fa-solid fa-circle-question" style="color:var(--neon)"></i>
+        </div>
+        <h4>Previous Year Questions</h4>
+        <p>200+ PYQs from UPSC Prelims and Mains with detailed explanations and strategies</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="feature-icon" style="background:linear-gradient(135deg,rgba(245,158,11,0.15),rgba(239,68,68,0.15))">
+          <i class="fa-solid fa-gamepad" style="color:var(--warning)"></i>
+        </div>
+        <h4>Interactive Quizzes</h4>
+        <p>Topic-wise MCQ quizzes with timers, explanations, and score tracking</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-3">
+        <div class="feature-icon" style="background:linear-gradient(135deg,rgba(124,58,237,0.15),rgba(6,182,212,0.15))">
+          <i class="fa-solid fa-chart-line" style="color:var(--accent-light)"></i>
+        </div>
+        <h4>Progress Dashboard</h4>
+        <p>Track your learning journey across all topics with completion metrics and streaks</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon" style="background:linear-gradient(135deg,rgba(16,185,129,0.15),rgba(59,95,212,0.15))">
+          <i class="fa-solid fa-bookmark" style="color:var(--success)"></i>
+        </div>
+        <h4>Smart Bookmarks</h4>
+        <p>Save important topics, key points and PYQs for quick revision before exams</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="feature-icon" style="background:linear-gradient(135deg,rgba(239,68,68,0.15),rgba(245,158,11,0.15))">
+          <i class="fa-solid fa-file-pdf" style="color:var(--danger)"></i>
+        </div>
+        <h4>Downloadable Notes</h4>
+        <p>Chapter-wise consolidated notes ready for offline study and quick revision</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="feature-icon" style="background:linear-gradient(135deg,rgba(124,58,237,0.15),rgba(245,158,11,0.15))">
+          <i class="fa-solid fa-newspaper" style="color:var(--accent)"></i>
+        </div>
+        <h4>Current Affairs S&T</h4>
+        <p>Stay updated with latest science & tech news relevant to UPSC examination</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-3">
+        <div class="feature-icon" style="background:linear-gradient(135deg,rgba(6,182,212,0.15),rgba(124,58,237,0.15))">
+          <i class="fa-solid fa-mobile-screen" style="color:var(--neon)"></i>
+        </div>
+        <h4>Fully Responsive</h4>
+        <p>Study seamlessly on any device — mobile, tablet, or desktop, anytime anywhere</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ALL TOPICS ══ -->
+<section class="section" style="background:var(--bg-alt)">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="tag">Course Structure</div>
+      <h2>Explore All <span class="gradient-text">Science & Technology</span> Topics</h2>
+      <p>Click on any topic to start learning with structured notes, diagrams, and PYQs.</p>
+    </div>
+    <div class="topics-grid">
+      <a href="basics.html" class="topic-card reveal">
+        <div class="topic-icon" style="background:linear-gradient(135deg,#1e3a8a,#3b5fd4)"><i class="fa-solid fa-flask"></i></div>
+        <div class="topic-card-text">
+          <h4>Basics of Science</h4>
+          <p>Physics · Chemistry · Biology</p>
+        </div>
+      </a>
+      <a href="space.html" class="topic-card reveal reveal-delay-1">
+        <div class="topic-icon" style="background:linear-gradient(135deg,#7c3aed,#1e3a8a)"><i class="fa-solid fa-rocket"></i></div>
+        <div class="topic-card-text">
+          <h4>Space Technology</h4>
+          <p>ISRO · Satellites · Launch Vehicles</p>
+        </div>
+      </a>
+      <a href="biotech.html" class="topic-card reveal reveal-delay-2">
+        <div class="topic-icon" style="background:linear-gradient(135deg,#10b981,#06b6d4)"><i class="fa-solid fa-dna"></i></div>
+        <div class="topic-card-text">
+          <h4>Biotechnology</h4>
+          <p>DNA · CRISPR · Vaccines · GMO</p>
+        </div>
+      </a>
+      <a href="it.html" class="topic-card reveal reveal-delay-3">
+        <div class="topic-icon" style="background:linear-gradient(135deg,#06b6d4,#7c3aed)"><i class="fa-solid fa-microchip"></i></div>
+        <div class="topic-card-text">
+          <h4>IT & AI</h4>
+          <p>AI · ML · Blockchain · Cyber</p>
+        </div>
+      </a>
+      <a href="robotics.html" class="topic-card reveal">
+        <div class="topic-icon" style="background:linear-gradient(135deg,#f59e0b,#ef4444)"><i class="fa-solid fa-robot"></i></div>
+        <div class="topic-card-text">
+          <h4>Robotics & Automation</h4>
+          <p>Industrial Robots · Future Tech</p>
+        </div>
+      </a>
+      <a href="nano.html" class="topic-card reveal reveal-delay-1">
+        <div class="topic-icon" style="background:linear-gradient(135deg,#8b5cf6,#06b6d4)"><i class="fa-solid fa-atom"></i></div>
+        <div class="topic-card-text">
+          <h4>Nanotechnology</h4>
+          <p>Nanomaterials · Nanomedical Apps</p>
+        </div>
+      </a>
+      <a href="defence.html" class="topic-card reveal reveal-delay-2">
+        <div class="topic-icon" style="background:linear-gradient(135deg,#1e3a8a,#ef4444)"><i class="fa-solid fa-shield-halved"></i></div>
+        <div class="topic-card-text">
+          <h4>Defence Technology</h4>
+          <p>Missiles · DRDO · Nuclear Doctrine</p>
+        </div>
+      </a>
+      <a href="energy.html" class="topic-card reveal reveal-delay-3">
+        <div class="topic-icon" style="background:linear-gradient(135deg,#f59e0b,#10b981)"><i class="fa-solid fa-bolt"></i></div>
+        <div class="topic-card-text">
+          <h4>Energy Technology</h4>
+          <p>Solar · Wind · Nuclear · Hydrogen</p>
+        </div>
+      </a>
+      <a href="health.html" class="topic-card reveal">
+        <div class="topic-icon" style="background:linear-gradient(135deg,#ef4444,#f59e0b)"><i class="fa-solid fa-heart-pulse"></i></div>
+        <div class="topic-card-text">
+          <h4>Health & Medicine</h4>
+          <p>Vaccines · mRNA · Public Health</p>
+        </div>
+      </a>
+      <a href="environment.html" class="topic-card reveal reveal-delay-1">
+        <div class="topic-icon" style="background:linear-gradient(135deg,#10b981,#3b5fd4)"><i class="fa-solid fa-leaf"></i></div>
+        <div class="topic-card-text">
+          <h4>Environmental Technology</h4>
+          <p>Clean Tech · Waste · Sustainable</p>
+        </div>
+      </a>
+      <a href="current.html" class="topic-card reveal reveal-delay-2">
+        <div class="topic-icon" style="background:linear-gradient(135deg,#06b6d4,#10b981)"><i class="fa-solid fa-newspaper"></i></div>
+        <div class="topic-card-text">
+          <h4>Current S&T</h4>
+          <p>Latest Innovations · Govt Initiatives</p>
+        </div>
+      </a>
+      <a href="quiz.html" class="topic-card reveal reveal-delay-3">
+        <div class="topic-icon" style="background:linear-gradient(135deg,#7c3aed,#f59e0b)"><i class="fa-solid fa-circle-question"></i></div>
+        <div class="topic-card-text">
+          <h4>Practice Quizzes</h4>
+          <p>150+ MCQs with Explanations</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PYQ SNAPSHOT ══ -->
+<section class="section" style="background:var(--bg)">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="tag">UPSC PYQs</div>
+      <h2>Previous Year <span class="gradient-text">Questions Snapshot</span></h2>
+      <p>Get a taste of what UPSC asks in Prelims — more available inside each topic.</p>
+    </div>
+    <div class="grid-3">
+      <div class="pyq-card reveal">
+        <div class="pyq-year">UPSC Prelims 2023</div>
+        <p class="pyq-q">India's Chandrayaan-3 mission was aimed at achieving a soft landing on which region of the Moon?</p>
+        <p class="pyq-ans"><strong>Answer:</strong> South Polar Region of the Moon</p>
+      </div>
+      <div class="pyq-card reveal reveal-delay-1">
+        <div class="pyq-year">UPSC Prelims 2022</div>
+        <p class="pyq-q">What is the term used to describe the technology that allows editing of DNA at a specific gene locus?</p>
+        <p class="pyq-ans"><strong>Answer:</strong> CRISPR-Cas9 (Clustered Regularly Interspaced Short Palindromic Repeats)</p>
+      </div>
+      <div class="pyq-card reveal reveal-delay-2">
+        <div class="pyq-year">UPSC Prelims 2021</div>
+        <p class="pyq-q">Consider the statements about mRNA vaccines — Which are correct regarding COVID-19 vaccines?</p>
+        <p class="pyq-ans"><strong>Answer:</strong> mRNA vaccines instruct cells to make a protein that triggers immune response without using live virus</p>
+      </div>
+      <div class="pyq-card reveal">
+        <div class="pyq-year">UPSC Prelims 2023</div>
+        <p class="pyq-q">BrahMos supersonic cruise missile is a joint venture between India and which country?</p>
+        <p class="pyq-ans"><strong>Answer:</strong> Russia (DRDO + NPO Mashinostroyeniya)</p>
+      </div>
+      <div class="pyq-card reveal reveal-delay-1">
+        <div class="pyq-year">UPSC Prelims 2022</div>
+        <p class="pyq-q">India's 3-stage nuclear power programme involves which sequence of reactors?</p>
+        <p class="pyq-ans"><strong>Answer:</strong> PHWRs → FBRs → Thorium-based reactors</p>
+      </div>
+      <div class="pyq-card reveal reveal-delay-2">
+        <div class="pyq-year">UPSC Prelims 2024</div>
+        <p class="pyq-q">Which ISRO mission placed India among exclusive club of nations to reach Mars orbit?</p>
+        <p class="pyq-ans"><strong>Answer:</strong> Mangalyaan (Mars Orbiter Mission) — 2014, India first attempt successful</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2.5rem">
+      <a href="quiz.html" class="btn btn-primary">
+        <i class="fa-solid fa-circle-question"></i> Practice All PYQs
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA SECTION ══ -->
+<section class="section-sm" style="background:linear-gradient(135deg,var(--primary),var(--accent))">
+  <div class="container" style="text-align:center;position:relative;z-index:1">
+    <div class="orb" style="width:300px;height:300px;background:rgba(255,255,255,0.05);top:-100px;left:50%;transform:translateX(-50%)"></div>
+    <h2 style="color:#fff;margin-bottom:0.75rem">Ready to Master Science & Technology?</h2>
+    <p style="color:rgba(255,255,255,0.8);margin-bottom:2rem;font-size:1.05rem">Join thousands of UPSC aspirants who've mastered S&T with structured learning.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+      <a href="basics.html" class="btn" style="background:#fff;color:var(--accent)">
+        <i class="fa-solid fa-rocket"></i> Start with Basics
+      </a>
+      <a href="progress.html" class="btn btn-outline" style="border-color:rgba(255,255,255,0.5);color:#fff">
+        <i class="fa-solid fa-chart-bar"></i> Track Progress
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:0.75rem">
+          <div class="nav-logo-icon"><i class="fa-solid fa-atom"></i></div>
+          <span style="font-size:1.1rem;font-weight:800">SciTech UPSC</span>
+        </div>
+        <p>India's premium Science & Technology learning platform for UPSC aspirants. Master every topic with clarity.</p>
+        <div style="display:flex;gap:0.75rem;margin-top:1rem">
+          <a class="btn-icon" href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+          <a class="btn-icon" href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          <a class="btn-icon" href="#" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Core Topics</h5>
+        <a href="basics.html">Basics of Science</a>
+        <a href="space.html">Space Technology</a>
+        <a href="biotech.html">Biotechnology</a>
+        <a href="it.html">IT & AI</a>
+        <a href="defence.html">Defence Technology</a>
+      </div>
+      <div class="footer-col">
+        <h5>More Topics</h5>
+        <a href="energy.html">Energy Technology</a>
+        <a href="health.html">Health & Medicine</a>
+        <a href="environment.html">Environmental Tech</a>
+        <a href="robotics.html">Robotics</a>
+        <a href="nano.html">Nanotechnology</a>
+      </div>
+      <div class="footer-col">
+        <h5>Resources</h5>
+        <a href="quiz.html">Practice Quiz</a>
+        <a href="notes.html">Download Notes</a>
+        <a href="progress.html">Progress Dashboard</a>
+        <a href="current.html">Current S&T</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 SciTech UPSC — Built for Aspirants 🇮🇳</span>
+      <span>Free, open & always updated</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Search Overlay -->
+<div id="search-overlay">
+  <div class="search-box">
+    <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem">
+      <i class="fa-solid fa-search" style="color:var(--text-muted)"></i>
+      <input id="search-input" type="text" placeholder="Search topics — Space, CRISPR, Missile, AI…" />
+      <button class="btn-icon search-close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div id="search-results"></div>
+    <p style="font-size:0.78rem;color:var(--text-light);margin-top:1rem;text-align:center">Press Esc to close · Ctrl+K to open</p>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

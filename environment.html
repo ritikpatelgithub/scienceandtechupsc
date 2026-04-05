@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Environmental Technology | SciTech UPSC</title>
+<meta name="description" content="Environmental Technology for UPSC — clean tech, waste management, sustainable development, pollution control and key policies."/>
+<link rel="stylesheet" href="style.css"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+.content-layout{display:grid;grid-template-columns:260px 1fr;gap:2rem;align-items:start}
+.sidebar{position:sticky;top:90px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;backdrop-filter:blur(12px)}
+.sidebar-title{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin-bottom:1rem}
+.sidebar-link{display:flex;align-items:center;gap:.6rem;padding:.55rem .75rem;border-radius:8px;font-size:.85rem;font-weight:500;color:var(--text-muted);transition:all var(--transition);cursor:pointer;text-decoration:none}
+.sidebar-link:hover,.sidebar-link.active{background:var(--accent-glow);color:var(--accent)}
+.sidebar-link i{width:16px;text-align:center;font-size:.8rem}
+.concept-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;margin-bottom:2rem;backdrop-filter:blur(12px)}
+.concept-card h3{margin-bottom:1.25rem;display:flex;align-items:center;gap:.75rem}
+.concept-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.eco-card{background:var(--bg-alt);border-radius:var(--radius-sm);padding:1.1rem 1.25rem;border-left:3px solid var(--success);margin-bottom:.75rem}
+.eco-name{font-weight:700;font-size:.9rem;margin-bottom:.25rem}
+.eco-desc{font-size:.82rem;color:var(--text-muted)}
+.pyq-item{background:var(--bg-alt);border-radius:var(--radius-sm);padding:1.1rem 1.25rem;border-left:3px solid var(--accent);margin-bottom:.75rem}
+.pyq-item .year{font-size:.72rem;font-weight:700;color:var(--accent-light);text-transform:uppercase;margin-bottom:.4rem}
+.pyq-item p{font-size:.88rem;margin-bottom:.4rem;color:var(--text)}
+.pyq-item .ans{font-size:.82rem;color:var(--text-muted)}
+@media(max-width:900px){.content-layout{grid-template-columns:1fr}.sidebar{position:static}}
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo"><div class="nav-logo-icon"><i class="fa-solid fa-atom"></i></div><span>Sci<span class="accent">Tech</span> UPSC</span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a><a href="basics.html">Basics</a><a href="space.html">Space</a>
+      <a href="biotech.html">Biotech</a><a href="it.html">IT & AI</a><a href="defence.html">Defence</a>
+      <a href="energy.html">Energy</a><a href="quiz.html">Quiz</a><a href="progress.html">Progress</a>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-icon search-trigger"><i class="fa-solid fa-search"></i></button>
+      <button class="btn-icon theme-toggle"><i class="fa-solid fa-moon theme-icon"></i></button>
+      <button class="btn-icon hamburger"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+  <a href="health.html"><i class="fa-solid fa-heart-pulse"></i> Health</a>
+  <a href="quiz.html"><i class="fa-solid fa-circle-question"></i> Quiz</a>
+  <a href="progress.html"><i class="fa-solid fa-chart-bar"></i> Progress</a>
+</div>
+
+<section class="page-hero">
+  <div class="container page-hero-content">
+    <div class="tag"><i class="fa-solid fa-leaf"></i> Environmental Technology</div>
+    <h1>Clean Tech & <span class="gradient-text">Sustainable Future</span></h1>
+    <p>Environmental technology, pollution control, waste management and India's sustainability initiatives for UPSC.</p>
+    <div class="page-hero-actions">
+      <a href="#cleantech" class="btn btn-primary"><i class="fa-solid fa-leaf"></i> Explore</a>
+      <button class="btn btn-outline" data-bm="env-page" data-bm-title="Environmental Technology" data-bm-url="environment.html"><i class="fa-regular fa-bookmark"></i> Bookmark</button>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="content-layout">
+      <aside class="sidebar">
+        <div class="sidebar-title">Contents</div>
+        <a class="sidebar-link" href="#cleantech"><i class="fa-solid fa-seedling"></i> Clean Technology</a>
+        <a class="sidebar-link" href="#waste"><i class="fa-solid fa-recycle"></i> Waste Management</a>
+        <a class="sidebar-link" href="#pollution"><i class="fa-solid fa-wind"></i> Pollution Control</a>
+        <a class="sidebar-link" href="#circular"><i class="fa-solid fa-arrows-spin"></i> Circular Economy</a>
+        <a class="sidebar-link" href="#env-policy"><i class="fa-solid fa-file-lines"></i> India's Initiatives</a>
+        <a class="sidebar-link" href="#env-pyqs"><i class="fa-solid fa-circle-question"></i> PYQs</a>
+        <div style="margin-top:1.5rem;border-top:1px solid var(--border);padding-top:1.25rem">
+          <a href="quiz.html" class="btn btn-primary btn-sm" style="width:100%;justify-content:center"><i class="fa-solid fa-circle-question"></i> Take Quiz</a>
+        </div>
+      </aside>
+
+      <div>
+        <div id="cleantech" class="concept-card reveal">
+          <h3><div class="concept-icon" style="background:linear-gradient(135deg,#10b981,#3b5fd4)"><i class="fa-solid fa-seedling" style="color:#fff"></i></div>Clean Technology</h3>
+          <div class="info-box key">
+            <div class="info-box-title"><i class="fa-solid fa-key"></i> What is Clean Tech?</div>
+            <ul>
+              <li>Products/services that reduce environmental impact while being commercially viable</li>
+              <li>Categories: Clean energy, cleanwater, clean air, sustainable agriculture, green buildings</li>
+              <li>India's clean tech sector growing at 25% annually; government push through PLI, FAME, solar schemes</li>
+            </ul>
+          </div>
+          <div class="grid-2" style="gap:.75rem">
+            <div class="eco-card" style="border-color:var(--neon)"><div class="eco-name">🌊 Water Purification Tech</div><div class="eco-desc">Reverse Osmosis (RO), UV purification, nanotechnology filters, bio-remediation using plants (phytoremediation). Jal Jeevan Mission — tap water to every rural household by 2024.</div></div>
+            <div class="eco-card" style="border-color:var(--success)"><div class="eco-name">🏗️ Green Buildings</div><div class="eco-desc">LEED-certified buildings — Leadership in Energy & Environmental Design. Features: solar panels, rainwater harvesting, green roofs, energy-efficient HVAC. BEE's Energy Conservation Building Code.</div></div>
+            <div class="eco-card" style="border-color:var(--primary-light)"><div class="eco-name">🚗 Electric Vehicles</div><div class="eco-desc">Zero direct emissions. India's FAME scheme incentivizes EVs. Challenges: battery recycling, cobalt sourcing, charging infrastructure. Ola Electric, Tata EV — Indian leaders.</div></div>
+            <div class="eco-card" style="border-color:var(--warning)"><div class="eco-name">🌱 Sustainable Agriculture</div><div class="eco-desc">Zero-Budget Natural Farming (ZBNF), organic farming, drip irrigation, precision agriculture using drones/satellites. Cuts water use by 40% and chemical use significantly.</div></div>
+          </div>
+          <button class="btn btn-outline btn-sm mark-complete-btn" data-topic="env-cleantech" style="margin-top:.75rem"><i class="fa-regular fa-circle-check"></i> Mark as Read</button>
+        </div>
+
+        <div id="waste" class="concept-card reveal">
+          <h3><div class="concept-icon" style="background:linear-gradient(135deg,#f59e0b,#10b981)"><i class="fa-solid fa-recycle" style="color:#fff"></i></div>Waste Management</h3>
+          <div class="info-box key">
+            <div class="info-box-title"><i class="fa-solid fa-recycle"></i> Waste Hierarchy (in order of preference)</div>
+            <ul>
+              <li>1️⃣ <strong>Reduce</strong> — minimize waste generation at source</li>
+              <li>2️⃣ <strong>Reuse</strong> — use items again before discarding</li>
+              <li>3️⃣ <strong>Recycle</strong> — process waste into new materials</li>
+              <li>4️⃣ <strong>Recover</strong> — extract energy from waste (WtE plants)</li>
+              <li>5️⃣ <strong>Dispose</strong> — landfill as last resort</li>
+            </ul>
+          </div>
+          <div class="eco-card"><div class="eco-name">🗑️ Solid Waste Management Rules 2016</div><div class="eco-desc">Mandates segregation at source (dry/wet/hazardous), door-to-door collection, bulk waste generators must process own waste. Swachh Bharat Mission — flagship programme for clean India.</div></div>
+          <div class="eco-card"><div class="eco-name">⚡ Waste-to-Energy (WtE)</div><div class="eco-desc">Incineration of municipal solid waste to produce electricity. India's largest WtE plants: Okhla (Delhi), Ghazipur. Biogas from wet waste. Landfill gas capture.</div></div>
+          <div class="eco-card"><div class="eco-name">📱 E-Waste Management</div><div class="eco-desc">E-Waste Management Rules 2022 — Extended Producer Responsibility (EPR); manufacturers must collect & recycle their e-waste. India generates ~3.2 MT e-waste/year; only 22% formally recycled.</div></div>
+          <div class="eco-card"><div class="eco-name">🛍️ Plastic Waste</div><div class="eco-desc">Single-use plastic ban (July 2022) — 19 items banned. Plastic Waste Management Rules — EPR for plastic packaging. Road construction using plastic waste (CRRI recommendation).</div></div>
+          <button class="btn btn-outline btn-sm mark-complete-btn" data-topic="env-waste" style="margin-top:.75rem"><i class="fa-regular fa-circle-check"></i> Mark as Read</button>
+        </div>
+
+        <div id="pollution" class="concept-card reveal">
+          <h3><div class="concept-icon" style="background:linear-gradient(135deg,#ef4444,#7c3aed)"><i class="fa-solid fa-wind" style="color:#fff"></i></div>Pollution Control Technology</h3>
+          <div class="grid-2" style="gap:.75rem">
+            <div class="info-box key"><div class="info-box-title"><i class="fa-solid fa-smog"></i> Air Pollution Control</div><ul><li>Electrostatic Precipitators (ESP) — remove particulates from power plant chimneys</li><li>Scrubbers — remove SO₂, NOₓ from emissions using water/chemicals</li><li>National Clean Air Programme (NCAP) — 40% reduction in PM2.5/PM10 by 2026</li><li>BS-VI norms — Bharat Stage 6 (Euro 6 equivalent) — cleaner vehicle emissions</li></ul></div>
+            <div class="info-box note"><div class="info-box-title"><i class="fa-solid fa-droplet"></i> Water Pollution Treatment</div><ul><li>Effluent Treatment Plants (ETP) — industrial wastewater treatment before discharge</li><li>Sewage Treatment Plants (STP) — treat sewage before river disposal</li><li>Namami Gange programme — cleaning Ganga river; ₹20,000+ crore</li><li>Bioremediation — using microorganisms to degrade pollutants</li></ul></div>
+          </div>
+          <button class="btn btn-outline btn-sm mark-complete-btn" data-topic="env-pollution" style="margin-top:.75rem"><i class="fa-regular fa-circle-check"></i> Mark as Read</button>
+        </div>
+
+        <div id="env-policy" class="concept-card reveal">
+          <h3><div class="concept-icon" style="background:linear-gradient(135deg,#10b981,#06b6d4)"><i class="fa-solid fa-file-lines" style="color:#fff"></i></div>India's Environmental Initiatives</h3>
+          <div class="eco-card"><div class="eco-name">🌍 LiFE — Lifestyle for Environment</div><div class="eco-desc">PM Modi's initiative at COP26. Promotes eco-friendly lifestyle: reducing single-use plastic, saving energy, using public transport, eating locally. Global campaign for "Pro-planet People".</div></div>
+          <div class="eco-card"><div class="eco-name">🌳 National Action Plan on Climate Change (NAPCC)</div><div class="eco-desc">8 national missions: Solar, Enhanced Energy Efficiency, Sustainable Habitat, Water, Himalayan Ecosystem, Green India, Sustainable Agriculture, Strategic Knowledge for Climate Change.</div></div>
+          <div class="eco-card"><div class="eco-name">🐯 Project Tiger & Project Elephant</div><div class="eco-desc">Conservation success — tiger population doubled (1,411 to 3,167+ from 2006-2022). 53 tiger reserves. Elephant Reserves for elephant corridor protection. India hosts 75% of world's tigers.</div></div>
+          <div class="eco-card"><div class="eco-name">♻️ Swachh Bharat Mission</div><div class="eco-desc">Open Defecation Free (ODF) India by 2019 achieved. Phase-2: solid/liquid waste management, ODF+, ODF++ sustainability. 11+ crore individual toilets built.</div></div>
+          <button class="btn btn-outline btn-sm mark-complete-btn" data-topic="env-policy" style="margin-top:.75rem"><i class="fa-regular fa-circle-check"></i> Mark as Read</button>
+        </div>
+
+        <div id="env-pyqs" class="concept-card reveal">
+          <h3><div class="concept-icon" style="background:linear-gradient(135deg,#7c3aed,#a855f7)"><i class="fa-solid fa-circle-question" style="color:#fff"></i></div>Previous Year Questions</h3>
+          <div class="pyq-item"><div class="year">UPSC Prelims 2023</div><p>The 'LiFE' campaign launched by India is related to which context?</p><div class="ans"><strong>Answer:</strong> Lifestyle For Environment — pro-planet lifestyle movement emphasizing individual action on climate change; launched at COP26</div></div>
+          <div class="pyq-item"><div class="year">UPSC Prelims 2022</div><p>India's single-use plastic ban (2022) covers which items? Consider the following.</p><div class="ans"><strong>Answer:</strong> 19 single-use plastic items including earbuds with plastic sticks, balloons, flags, candy sticks, ice cream sticks, polystyrene cups</div></div>
+          <div class="pyq-item"><div class="year">UPSC Prelims 2021</div><p>Extended Producer Responsibility (EPR) in the context of e-waste means what?</p><div class="ans"><strong>Answer:</strong> Manufacturers/producers are responsible for entire lifecycle of their product including end-of-life collection, treatment, and recycling</div></div>
+          <div style="text-align:right;margin-top:1.25rem"><a href="quiz.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-circle-question"></i> Practice More</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div id="search-overlay"><div class="search-box"><div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem"><i class="fa-solid fa-search" style="color:var(--text-muted)"></i><input id="search-input" type="text" placeholder="Search topics…"/><button class="btn-icon search-close"><i class="fa-solid fa-xmark"></i></button></div><div id="search-results"></div></div></div>
+<footer><div class="container"><div class="footer-bottom"><a href="index.html" class="nav-logo"><div class="nav-logo-icon"><i class="fa-solid fa-atom"></i></div><span>SciTech UPSC</span></a><div style="display:flex;gap:1rem"><a href="health.html" class="btn btn-outline btn-sm"><i class="fa-solid fa-arrow-left"></i> Health</a><a href="current.html" class="btn btn-primary btn-sm">Current S&T <i class="fa-solid fa-arrow-right"></i></a></div></div></div></footer>
+<script src="script.js"></script>
+</body></html>

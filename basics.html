@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Basics of Science | SciTech UPSC</title>
+<meta name="description" content="Learn Physics, Chemistry and Biology basics for UPSC — everyday science, key concepts, diagrams and previous year questions." />
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<style>
+.content-layout { display: grid; grid-template-columns: 260px 1fr; gap: 2rem; align-items: start; }
+.sidebar { position: sticky; top: 90px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; backdrop-filter: blur(12px); }
+.sidebar-title { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 1rem; }
+.sidebar-link { display: flex; align-items: center; gap: 0.6rem; padding: 0.55rem 0.75rem; border-radius: 8px; font-size: 0.85rem; font-weight: 500; color: var(--text-muted); transition: all var(--transition); cursor: pointer; }
+.sidebar-link:hover, .sidebar-link.active { background: var(--accent-glow); color: var(--accent); }
+.sidebar-link i { width: 16px; text-align: center; font-size: 0.8rem; }
+.concept-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; margin-bottom: 2rem; backdrop-filter: blur(12px); }
+.concept-card h3 { margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.75rem; }
+.concept-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+.law-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; margin: 1.25rem 0; }
+.law-box { background: var(--bg-alt); border-radius: var(--radius-sm); padding: 1.1rem; border: 1px solid var(--border); text-align: center; transition: all var(--transition); }
+.law-box:hover { border-color: var(--primary-light); transform: translateY(-2px); }
+.law-box .formula { font-size: 1.3rem; font-weight: 800; color: var(--primary-light); margin-bottom: 0.3rem; font-family: var(--font-display); }
+.law-box p { font-size: 0.8rem; }
+.element-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 0.75rem; margin: 1.25rem 0; }
+.element-box { background: var(--bg-alt); border-radius: 10px; padding: 0.85rem; text-align: center; border: 1px solid var(--border); transition: all var(--transition); cursor: pointer; }
+.element-box:hover { transform: scale(1.05); border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+.el-num { font-size: 0.7rem; color: var(--text-muted); }
+.el-sym { font-size: 1.4rem; font-weight: 800; color: var(--text); }
+.el-name { font-size: 0.7rem; color: var(--text-muted); }
+.cell-diagram { background: var(--bg-alt); border-radius: var(--radius-sm); padding: 1.5rem; text-align: center; margin: 1.25rem 0; border: 1px solid var(--border); }
+.cell-visual { width: 180px; height: 180px; border-radius: 50%; border: 3px solid var(--success); margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; position: relative; background: rgba(16,185,129,0.05); }
+.cell-nucleus { width: 70px; height: 70px; border-radius: 50%; background: linear-gradient(135deg, var(--primary-light), var(--accent)); display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; color: #fff; }
+.cell-label { position: absolute; font-size: 0.65rem; font-weight: 600; color: var(--text-muted); background: var(--surface); padding: 0.15rem 0.4rem; border-radius: 4px; }
+.pyq-list { display: flex; flex-direction: column; gap: 1rem; }
+.pyq-item { background: var(--bg-alt); border-radius: var(--radius-sm); padding: 1.1rem 1.25rem; border-left: 3px solid var(--accent); }
+.pyq-item .year { font-size: 0.72rem; font-weight: 700; color: var(--accent-light); text-transform: uppercase; margin-bottom: 0.4rem; }
+.pyq-item p { font-size: 0.88rem; margin-bottom: 0.4rem; color: var(--text); }
+.pyq-item .ans { font-size: 0.82rem; color: var(--text-muted); }
+@media(max-width:900px){ .content-layout { grid-template-columns: 1fr; } .sidebar { position: static; } }
+@media(max-width:600px){ .law-grid, .element-grid { grid-template-columns: repeat(2,1fr); } }
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon"><i class="fa-solid fa-atom"></i></div>
+      <span>Sci<span class="accent">Tech</span> UPSC</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="basics.html" class="active">Basics</a>
+      <a href="space.html">Space</a>
+      <a href="biotech.html">Biotech</a>
+      <a href="it.html">IT & AI</a>
+      <a href="defence.html">Defence</a>
+      <a href="energy.html">Energy</a>
+      <a href="quiz.html">Quiz</a>
+      <a href="progress.html">Progress</a>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-icon search-trigger" aria-label="Search"><i class="fa-solid fa-search"></i></button>
+      <button class="btn-icon theme-toggle"><i class="fa-solid fa-moon theme-icon"></i></button>
+      <button class="btn-icon hamburger"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+  <a href="basics.html"><i class="fa-solid fa-flask"></i> Basics of Science</a>
+  <a href="space.html"><i class="fa-solid fa-rocket"></i> Space Technology</a>
+  <a href="biotech.html"><i class="fa-solid fa-dna"></i> Biotechnology</a>
+  <a href="it.html"><i class="fa-solid fa-microchip"></i> IT & AI</a>
+  <a href="defence.html"><i class="fa-solid fa-shield-halved"></i> Defence</a>
+  <a href="energy.html"><i class="fa-solid fa-bolt"></i> Energy</a>
+  <a href="quiz.html"><i class="fa-solid fa-circle-question"></i> Quiz</a>
+  <a href="progress.html"><i class="fa-solid fa-chart-bar"></i> Progress</a>
+</div>
+
+<section class="page-hero">
+  <div class="container page-hero-content">
+    <div class="tag"><i class="fa-solid fa-flask"></i> Foundation</div>
+    <h1>Basics of <span class="gradient-text">Science</span></h1>
+    <p>Master the fundamental concepts of Physics, Chemistry, and Biology — the bedrock of UPSC Science & Technology.</p>
+    <div class="page-hero-actions">
+      <a href="#physics" class="btn btn-primary"><i class="fa-solid fa-atom"></i> Start with Physics</a>
+      <button class="btn btn-outline" data-bm="basics-page" data-bm-title="Basics of Science" data-bm-url="basics.html">
+        <i class="fa-regular fa-bookmark"></i> Bookmark
+      </button>
+    </div>
+    <div style="margin-top:1.5rem;display:flex;align-items:center;gap:1rem">
+      <div class="progress-bar" style="flex:1;max-width:300px"><div class="progress-fill page-progress-fill" style="width:0%"></div></div>
+      <span style="font-size:0.85rem;color:var(--text-muted)"><span class="progress-done">0</span>/<span class="progress-total">0</span> topics done</span>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="content-layout">
+
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-title">Contents</div>
+        <a class="sidebar-link active" href="#physics"><i class="fa-solid fa-atom"></i> Physics</a>
+        <a class="sidebar-link" href="#chemistry"><i class="fa-solid fa-flask"></i> Chemistry</a>
+        <a class="sidebar-link" href="#biology"><i class="fa-solid fa-seedling"></i> Biology</a>
+        <a class="sidebar-link" href="#everyday"><i class="fa-solid fa-lightbulb"></i> Everyday Science</a>
+        <a class="sidebar-link" href="#pyqs"><i class="fa-solid fa-circle-question"></i> PYQs</a>
+        <div style="margin-top:1.5rem;border-top:1px solid var(--border);padding-top:1.25rem">
+          <a href="quiz.html" class="btn btn-primary btn-sm" style="width:100%;justify-content:center">
+            <i class="fa-solid fa-circle-question"></i> Take Quiz
+          </a>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <div>
+
+        <!-- ── PHYSICS ── -->
+        <div id="physics" class="concept-card reveal">
+          <h3>
+            <div class="concept-icon" style="background:linear-gradient(135deg,#1e3a8a,#3b5fd4)"><i class="fa-solid fa-atom" style="color:#fff"></i></div>
+            Physics — Core Concepts
+          </h3>
+          <div class="info-box key">
+            <div class="info-box-title"><i class="fa-solid fa-key"></i> Key Points for UPSC</div>
+            <ul>
+              <li>Newton's Laws form the basis of classical mechanics — motion, force, and inertia</li>
+              <li>Thermodynamics laws explain heat engines, refrigerators, and entropy</li>
+              <li>Electromagnetic spectrum — radio, micro, IR, visible, UV, X-ray, gamma</li>
+              <li>Wave-particle duality — light behaves as both wave AND particle (quantum)</li>
+              <li>Nuclear fission & fusion — energy source for bombs and stars</li>
+            </ul>
+          </div>
+          <h4 style="margin:1.25rem 0 0.75rem">Newton's Laws of Motion</h4>
+          <div class="law-grid">
+            <div class="law-box">
+              <div class="formula">1st Law</div>
+              <strong style="font-size:0.82rem">Inertia</strong>
+              <p>A body continues in rest or uniform motion unless acted upon by force</p>
+            </div>
+            <div class="law-box">
+              <div class="formula">F = ma</div>
+              <strong style="font-size:0.82rem">2nd Law</strong>
+              <p>Force = Mass × Acceleration. Net force causes acceleration</p>
+            </div>
+            <div class="law-box">
+              <div class="formula">3rd Law</div>
+              <strong style="font-size:0.82rem">Action-Reaction</strong>
+              <p>Every action has equal and opposite reaction (rockets, swimming)</p>
+            </div>
+          </div>
+          <h4 style="margin:1.25rem 0 0.75rem">Electromagnetic Spectrum</h4>
+          <div style="overflow-x:auto">
+            <div style="display:flex;gap:0;min-width:500px;border-radius:10px;overflow:hidden;margin-bottom:0.75rem">
+              <div style="flex:1;padding:0.6rem 0;text-align:center;background:#7c3aed;color:#fff;font-size:0.7rem;font-weight:700">Radio</div>
+              <div style="flex:1;padding:0.6rem 0;text-align:center;background:#5b21b6;color:#fff;font-size:0.7rem;font-weight:700">Micro</div>
+              <div style="flex:1;padding:0.6rem 0;text-align:center;background:#b45309;color:#fff;font-size:0.7rem;font-weight:700">IR</div>
+              <div style="flex:1;padding:0.6rem 0;text-align:center;background:linear-gradient(90deg,#ef4444,#f59e0b,#10b981,#06b6d4,#3b5fd4,#7c3aed);font-size:0.7rem;font-weight:700;color:#fff">Visible</div>
+              <div style="flex:1;padding:0.6rem 0;text-align:center;background:#4c1d95;color:#fff;font-size:0.7rem;font-weight:700">UV</div>
+              <div style="flex:1;padding:0.6rem 0;text-align:center;background:#1e1b4b;color:#fff;font-size:0.7rem;font-weight:700">X-ray</div>
+              <div style="flex:1;padding:0.6rem 0;text-align:center;background:#0f172a;color:#fff;font-size:0.7rem;font-weight:700">Gamma</div>
+            </div>
+            <p style="font-size:0.78rem;color:var(--text-muted);text-align:center">⟵ Longer wavelength, lower frequency &nbsp;&nbsp;&nbsp; Higher frequency, shorter wavelength ⟶</p>
+          </div>
+          <div class="info-box note">
+            <div class="info-box-title"><i class="fa-solid fa-graduation-cap"></i> UPSC Note</div>
+            <ul>
+              <li>Gamma rays are used in cancer treatment (radiotherapy) and sterilization</li>
+              <li>Microwave ovens — water molecules absorb microwave radiation generating heat</li>
+              <li>X-rays — discovered by Wilhelm Röntgen; used in medical imaging</li>
+              <li>UV rays — cause skin cancer; blocked by ozone layer</li>
+            </ul>
+          </div>
+          <button class="btn btn-outline btn-sm mark-complete-btn" data-topic="basics-physics" style="margin-top:0.75rem">
+            <i class="fa-regular fa-circle-check"></i> Mark as Read
+          </button>
+        </div>
+
+        <!-- ── CHEMISTRY ── -->
+        <div id="chemistry" class="concept-card reveal">
+          <h3>
+            <div class="concept-icon" style="background:linear-gradient(135deg,#10b981,#06b6d4)"><i class="fa-solid fa-flask" style="color:#fff"></i></div>
+            Chemistry — Core Concepts
+          </h3>
+          <div class="info-box key">
+            <div class="info-box-title"><i class="fa-solid fa-key"></i> Key Points for UPSC</div>
+            <ul>
+              <li>Periodic table — 118 elements, organized by atomic number and properties</li>
+              <li>Chemical bonding — ionic (metal + non-metal), covalent (non-metal + non-metal)</li>
+              <li>Acids, bases, salts — pH scale (0–7 acidic, 7 neutral, 7–14 alkaline)</li>
+              <li>Polymers — natural (rubber, silk) vs synthetic (nylon, PVC, polythene)</li>
+              <li>Oxidation-reduction reactions — rusting, combustion, photosynthesis</li>
+            </ul>
+          </div>
+          <h4 style="margin:1.25rem 0 0.75rem">Key Elements Snapshot</h4>
+          <div class="element-grid">
+            <div class="element-box"><div class="el-num">1</div><div class="el-sym">H</div><div class="el-name">Hydrogen</div></div>
+            <div class="element-box"><div class="el-num">6</div><div class="el-sym">C</div><div class="el-name">Carbon</div></div>
+            <div class="element-box"><div class="el-num">8</div><div class="el-sym">O</div><div class="el-name">Oxygen</div></div>
+            <div class="element-box"><div class="el-num">26</div><div class="el-sym">Fe</div><div class="el-name">Iron</div></div>
+            <div class="element-box"><div class="el-num">79</div><div class="el-sym">Au</div><div class="el-name">Gold</div></div>
+            <div class="element-box"><div class="el-num">47</div><div class="el-sym">Ag</div><div class="el-name">Silver</div></div>
+            <div class="element-box"><div class="el-num">92</div><div class="el-sym">U</div><div class="el-name">Uranium</div></div>
+            <div class="element-box"><div class="el-num">2</div><div class="el-sym">He</div><div class="el-name">Helium</div></div>
+          </div>
+          <h4 style="margin:1.25rem 0 0.75rem">Important Chemical Reactions</h4>
+          <div class="flowchart" style="gap:0.5rem">
+            <div class="flow-step" style="width:100%">Photosynthesis: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ (Chlorophyll, Sunlight)</div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-step" style="width:100%">Respiration: C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ATP Energy</div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-step" style="width:100%">Rusting: 4Fe + 3O₂ + 2H₂O → 2Fe₂O₃·H₂O (Hydrated Iron Oxide)</div>
+          </div>
+          <div class="info-box note" style="margin-top:1.25rem">
+            <div class="info-box-title"><i class="fa-solid fa-graduation-cap"></i> UPSC Applications</div>
+            <ul>
+              <li>ORS (Oral Rehydration Salts) — salt + sugar + water, WHO formula for dehydration</li>
+              <li>Baking soda (NaHCO₃) — antacid, fire extinguisher, baking agent</li>
+              <li>Chlorine — water purification; Fluoride — dental health</li>
+              <li>Biogas — CH₄ (methane) produced from organic waste; clean rural fuel</li>
+            </ul>
+          </div>
+          <button class="btn btn-outline btn-sm mark-complete-btn" data-topic="basics-chemistry" style="margin-top:0.75rem">
+            <i class="fa-regular fa-circle-check"></i> Mark as Read
+          </button>
+        </div>
+
+        <!-- ── BIOLOGY ── -->
+        <div id="biology" class="concept-card reveal">
+          <h3>
+            <div class="concept-icon" style="background:linear-gradient(135deg,#10b981,#059669)"><i class="fa-solid fa-seedling" style="color:#fff"></i></div>
+            Biology — Core Concepts
+          </h3>
+          <div class="info-box key">
+            <div class="info-box-title"><i class="fa-solid fa-key"></i> Key Points for UPSC</div>
+            <ul>
+              <li>Cell — basic unit of life; prokaryotic (no nucleus) vs eukaryotic (has nucleus)</li>
+              <li>DNA — double helix, stores genetic info; RNA — messenger for protein synthesis</li>
+              <li>Classification: Kingdom → Phylum → Class → Order → Family → Genus → Species</li>
+              <li>Ecosystem — producers (plants), consumers (animals), decomposers (bacteria/fungi)</li>
+              <li>Hormones — insulin (blood sugar), adrenaline (fight-or-flight), thyroxine (metabolism)</li>
+            </ul>
+          </div>
+          <h4 style="margin:1.25rem 0 0.75rem">Animal Cell Structure</h4>
+          <div class="cell-diagram">
+            <div class="cell-visual">
+              <div class="cell-nucleus">Nucleus<br><small>DNA</small></div>
+              <span class="cell-label" style="top:10px;left:50%;transform:translateX(-50%)">Cell Membrane</span>
+              <span class="cell-label" style="bottom:25px;left:10px">Mitochondria</span>
+              <span class="cell-label" style="bottom:25px;right:10px">Ribosomes</span>
+            </div>
+            <p style="font-size:0.82rem;color:var(--text-muted)">Animal Cell — Eukaryotic (has membrane-bound nucleus)</p>
+          </div>
+          <h4 style="margin:1.25rem 0 0.75rem">Human Body Systems — Quick Review</h4>
+          <div class="law-grid">
+            <div class="law-box">
+              <div class="formula" style="font-size:1.5rem">❤️</div>
+              <strong style="font-size:0.82rem">Circulatory</strong>
+              <p>Heart pumps blood; arteries carry oxygenated, veins carry deoxygenated</p>
+            </div>
+            <div class="law-box">
+              <div class="formula" style="font-size:1.5rem">🧠</div>
+              <strong style="font-size:0.82rem">Nervous</strong>
+              <p>Brain, spinal cord, neurons; electrical signals for coordination</p>
+            </div>
+            <div class="law-box">
+              <div class="formula" style="font-size:1.5rem">🦷</div>
+              <strong style="font-size:0.82rem">Digestive</strong>
+              <p>Mouth → Stomach → Small intestine → Large intestine → Excretion</p>
+            </div>
+          </div>
+          <button class="btn btn-outline btn-sm mark-complete-btn" data-topic="basics-biology" style="margin-top:0.75rem">
+            <i class="fa-regular fa-circle-check"></i> Mark as Read
+          </button>
+        </div>
+
+        <!-- ── EVERYDAY SCIENCE ── -->
+        <div id="everyday" class="concept-card reveal">
+          <h3>
+            <div class="concept-icon" style="background:linear-gradient(135deg,#f59e0b,#ef4444)"><i class="fa-solid fa-lightbulb" style="color:#fff"></i></div>
+            Everyday Science & Applications
+          </h3>
+          <div class="grid-2" style="gap:1rem">
+            <div class="info-box success">
+              <div class="info-box-title"><i class="fa-solid fa-check"></i> Why Things Float</div>
+              <ul><li>Archimedes' Principle — buoyant force = weight of displaced liquid</li><li>Ships float because their average density is less than water</li></ul>
+            </div>
+            <div class="info-box key">
+              <div class="info-box-title"><i class="fa-solid fa-fire"></i> Why We Cook in Pressure Cooker</div>
+              <ul><li>Increased pressure → higher boiling point of water (>100°C)</li><li>Food cooks faster at higher temperatures, saving fuel</li></ul>
+            </div>
+            <div class="info-box note">
+              <div class="info-box-title"><i class="fa-solid fa-rainbow"></i> Rainbow Formation</div>
+              <ul><li>Dispersion of sunlight through water droplets (refraction + internal reflection)</li><li>VIBGYOR — Violet (inner), Red (outer)</li></ul>
+            </div>
+            <div class="info-box warning">
+              <div class="info-box-title"><i class="fa-solid fa-bolt"></i> Lightning</div>
+              <ul><li>Electrical discharge between cloud and ground due to charge buildup</li><li>Lightning rods — conduct charge safely to earth, protecting buildings</li></ul>
+            </div>
+          </div>
+          <button class="btn btn-outline btn-sm mark-complete-btn" data-topic="basics-everyday" style="margin-top:0.75rem">
+            <i class="fa-regular fa-circle-check"></i> Mark as Read
+          </button>
+        </div>
+
+        <!-- ── PYQs ── -->
+        <div id="pyqs" class="concept-card reveal">
+          <h3>
+            <div class="concept-icon" style="background:linear-gradient(135deg,#7c3aed,#a855f7)"><i class="fa-solid fa-circle-question" style="color:#fff"></i></div>
+            Previous Year Questions
+          </h3>
+          <div class="pyq-list">
+            <div class="pyq-item">
+              <div class="year">UPSC Prelims 2022</div>
+              <p>Which electromagnetic radiation has the shortest wavelength?</p>
+              <div class="ans"><strong>Answer:</strong> Gamma Rays — highest frequency, shortest wavelength, most penetrating</div>
+            </div>
+            <div class="pyq-item">
+              <div class="year">UPSC Prelims 2021</div>
+              <p>Consider the following statements about photosynthesis: 1) It occurs in mitochondria 2) Chlorophyll absorbs red and blue light most efficiently. Which is/are correct?</p>
+              <div class="ans"><strong>Answer:</strong> Only Statement 2 — photosynthesis occurs in chloroplasts, not mitochondria</div>
+            </div>
+            <div class="pyq-item">
+              <div class="year">UPSC Prelims 2023</div>
+              <p>The 'Central Dogma of Molecular Biology' refers to which of the following?</p>
+              <div class="ans"><strong>Answer:</strong> DNA → RNA → Protein (transcription → translation)</div>
+            </div>
+            <div class="pyq-item">
+              <div class="year">UPSC Prelims 2020</div>
+              <p>Bioluminescence in marine organisms is caused by which phenomenon?</p>
+              <div class="ans"><strong>Answer:</strong> Chemical reaction involving luciferin protein oxidized by enzyme luciferase producing cold light</div>
+            </div>
+          </div>
+          <div style="text-align:right;margin-top:1.25rem">
+            <a href="quiz.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-circle-question"></i> Practice More MCQs</a>
+          </div>
+        </div>
+
+      </div><!-- end main -->
+    </div><!-- end layout -->
+  </div>
+</section>
+
+<!-- Search Overlay -->
+<div id="search-overlay">
+  <div class="search-box">
+    <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem">
+      <i class="fa-solid fa-search" style="color:var(--text-muted)"></i>
+      <input id="search-input" type="text" placeholder="Search topics…" />
+      <button class="btn-icon search-close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div id="search-results"></div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-bottom" style="justify-content:space-between">
+      <a href="index.html" class="nav-logo"><div class="nav-logo-icon"><i class="fa-solid fa-atom"></i></div><span>SciTech UPSC</span></a>
+      <div style="display:flex;gap:1rem">
+        <a href="space.html" class="btn btn-outline btn-sm">Next: Space Technology <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

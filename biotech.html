@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Biotechnology | SciTech UPSC</title>
+<meta name="description" content="Biotechnology for UPSC — DNA, RNA, CRISPR, genetic engineering, vaccines, GMOs with diagrams and previous year questions."/>
+<link rel="stylesheet" href="style.css"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+.content-layout{display:grid;grid-template-columns:260px 1fr;gap:2rem;align-items:start}
+.sidebar{position:sticky;top:90px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;backdrop-filter:blur(12px)}
+.sidebar-title{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin-bottom:1rem}
+.sidebar-link{display:flex;align-items:center;gap:.6rem;padding:.55rem .75rem;border-radius:8px;font-size:.85rem;font-weight:500;color:var(--text-muted);transition:all var(--transition);cursor:pointer;text-decoration:none}
+.sidebar-link:hover,.sidebar-link.active{background:var(--accent-glow);color:var(--accent)}
+.sidebar-link i{width:16px;text-align:center;font-size:.8rem}
+.concept-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;margin-bottom:2rem;backdrop-filter:blur(12px)}
+.concept-card h3{margin-bottom:1.25rem;display:flex;align-items:center;gap:.75rem}
+.concept-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.dna-visual{display:flex;flex-direction:column;align-items:center;gap:.25rem;margin:1.5rem auto;width:fit-content}
+.dna-rung{display:flex;align-items:center;gap:0;font-size:.7rem;font-weight:800}
+.dna-base{width:38px;height:22px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff}
+.dna-bond{width:30px;height:3px;background:var(--border-strong)}
+.step-box{display:flex;align-items:flex-start;gap:1rem;padding:1rem;background:var(--bg-alt);border-radius:var(--radius-sm);border:1px solid var(--border);margin-bottom:.75rem}
+.step-num{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--primary-light),var(--accent));color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.step-content h5{margin-bottom:.25rem;font-size:.9rem}
+.step-content p{font-size:.82rem;color:var(--text-muted)}
+.vaccine-card{background:var(--bg-alt);border-radius:var(--radius-sm);padding:1.1rem;border:1px solid var(--border);margin-bottom:.75rem}
+.vaccine-type{font-size:.72rem;font-weight:700;color:var(--neon);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.3rem}
+.vaccine-name{font-weight:700;font-size:.95rem;margin-bottom:.3rem}
+.vaccine-desc{font-size:.82rem;color:var(--text-muted)}
+.pyq-item{background:var(--bg-alt);border-radius:var(--radius-sm);padding:1.1rem 1.25rem;border-left:3px solid var(--accent);margin-bottom:.75rem}
+.pyq-item .year{font-size:.72rem;font-weight:700;color:var(--accent-light);text-transform:uppercase;margin-bottom:.4rem}
+.pyq-item p{font-size:.88rem;margin-bottom:.4rem;color:var(--text)}
+.pyq-item .ans{font-size:.82rem;color:var(--text-muted)}
+@media(max-width:900px){.content-layout{grid-template-columns:1fr}.sidebar{position:static}}
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo"><div class="nav-logo-icon"><i class="fa-solid fa-atom"></i></div><span>Sci<span class="accent">Tech</span> UPSC</span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a><a href="basics.html">Basics</a><a href="space.html">Space</a>
+      <a href="biotech.html" class="active">Biotech</a><a href="it.html">IT & AI</a><a href="defence.html">Defence</a>
+      <a href="energy.html">Energy</a><a href="quiz.html">Quiz</a><a href="progress.html">Progress</a>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-icon search-trigger"><i class="fa-solid fa-search"></i></button>
+      <button class="btn-icon theme-toggle"><i class="fa-solid fa-moon theme-icon"></i></button>
+      <button class="btn-icon hamburger"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+  <a href="basics.html"><i class="fa-solid fa-flask"></i> Basics of Science</a>
+  <a href="space.html"><i class="fa-solid fa-rocket"></i> Space Technology</a>
+  <a href="biotech.html"><i class="fa-solid fa-dna"></i> Biotechnology</a>
+  <a href="it.html"><i class="fa-solid fa-microchip"></i> IT & AI</a>
+  <a href="defence.html"><i class="fa-solid fa-shield-halved"></i> Defence</a>
+  <a href="energy.html"><i class="fa-solid fa-bolt"></i> Energy</a>
+  <a href="quiz.html"><i class="fa-solid fa-circle-question"></i> Quiz</a>
+  <a href="progress.html"><i class="fa-solid fa-chart-bar"></i> Progress</a>
+</div>
+
+<section class="page-hero">
+  <div class="container page-hero-content">
+    <div class="tag"><i class="fa-solid fa-dna"></i> Biotechnology</div>
+    <h1>Biotechnology & <span class="gradient-text">Genetic Engineering</span></h1>
+    <p>Master DNA, RNA, CRISPR, GMOs, vaccines and modern biotech — all high-yield topics for UPSC Prelims and Mains.</p>
+    <div class="page-hero-actions">
+      <a href="#dna" class="btn btn-primary"><i class="fa-solid fa-dna"></i> Start with DNA</a>
+      <button class="btn btn-outline" data-bm="biotech-page" data-bm-title="Biotechnology" data-bm-url="biotech.html"><i class="fa-regular fa-bookmark"></i> Bookmark</button>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="content-layout">
+      <aside class="sidebar">
+        <div class="sidebar-title">Contents</div>
+        <a class="sidebar-link" href="#dna"><i class="fa-solid fa-dna"></i> DNA & RNA</a>
+        <a class="sidebar-link" href="#genetic-eng"><i class="fa-solid fa-scissors"></i> Genetic Engineering</a>
+        <a class="sidebar-link" href="#crispr"><i class="fa-solid fa-pen-nib"></i> CRISPR-Cas9</a>
+        <a class="sidebar-link" href="#vaccines"><i class="fa-solid fa-syringe"></i> Vaccines</a>
+        <a class="sidebar-link" href="#gmo"><i class="fa-solid fa-seedling"></i> GMOs in India</a>
+        <a class="sidebar-link" href="#biotech-pyqs"><i class="fa-solid fa-circle-question"></i> PYQs</a>
+        <div style="margin-top:1.5rem;border-top:1px solid var(--border);padding-top:1.25rem">
+          <a href="quiz.html" class="btn btn-primary btn-sm" style="width:100%;justify-content:center"><i class="fa-solid fa-circle-question"></i> Take Quiz</a>
+        </div>
+      </aside>
+
+      <div>
+        <!-- DNA & RNA -->
+        <div id="dna" class="concept-card reveal">
+          <h3><div class="concept-icon" style="background:linear-gradient(135deg,#10b981,#06b6d4)"><i class="fa-solid fa-dna" style="color:#fff"></i></div>DNA & RNA — Structure & Function</h3>
+          <div class="info-box key">
+            <div class="info-box-title"><i class="fa-solid fa-key"></i> Key Points</div>
+            <ul>
+              <li><strong>DNA</strong> (Deoxyribonucleic Acid) — double helix; carries genetic instructions</li>
+              <li><strong>RNA</strong> (Ribonucleic Acid) — single strand; transfers genetic info for protein synthesis</li>
+              <li>DNA bases: <strong>A-T</strong> (Adenine-Thymine) &amp; <strong>G-C</strong> (Guanine-Cytosine)</li>
+              <li>RNA bases: A-U (Uracil replaces Thymine), G-C same</li>
+              <li>Central Dogma: <strong>DNA → RNA → Protein</strong></li>
+            </ul>
+          </div>
+          <h4 style="margin:1.25rem 0 .75rem">DNA Double Helix — Visual</h4>
+          <div class="dna-visual">
+            <div class="dna-rung"><div class="dna-base" style="background:#3b5fd4">A</div><div class="dna-bond"></div><div class="dna-base" style="background:#f59e0b">T</div></div>
+            <div class="dna-rung"><div class="dna-base" style="background:#10b981">G</div><div class="dna-bond"></div><div class="dna-base" style="background:#ef4444">C</div></div>
+            <div class="dna-rung"><div class="dna-base" style="background:#f59e0b">T</div><div class="dna-bond"></div><div class="dna-base" style="background:#3b5fd4">A</div></div>
+            <div class="dna-rung"><div class="dna-base" style="background:#ef4444">C</div><div class="dna-bond"></div><div class="dna-base" style="background:#10b981">G</div></div>
+            <div class="dna-rung"><div class="dna-base" style="background:#3b5fd4">A</div><div class="dna-bond"></div><div class="dna-base" style="background:#f59e0b">T</div></div>
+            <div class="dna-rung"><div class="dna-base" style="background:#7c3aed">G</div><div class="dna-bond"></div><div class="dna-base" style="background:#06b6d4">C</div></div>
+            <p style="font-size:.72rem;color:var(--text-muted);margin-top:.5rem;text-align:center">DNA Double Helix (Watson-Crick Model, 1953) — A pairs with T, G pairs with C</p>
+          </div>
+          <h4 style="margin:1.25rem 0 .75rem">Types of RNA</h4>
+          <div class="grid-3" style="gap:.75rem">
+            <div style="background:var(--bg-alt);border-radius:var(--radius-sm);padding:1rem;border:1px solid var(--border);text-align:center">
+              <div style="font-size:1.4rem;margin-bottom:.4rem">📜</div>
+              <strong style="font-size:.85rem">mRNA</strong>
+              <p style="font-size:.75rem">Messenger RNA — carries DNA code to ribosomes</p>
+            </div>
+            <div style="background:var(--bg-alt);border-radius:var(--radius-sm);padding:1rem;border:1px solid var(--border);text-align:center">
+              <div style="font-size:1.4rem;margin-bottom:.4rem">🚛</div>
+              <strong style="font-size:.85rem">tRNA</strong>
+              <p style="font-size:.75rem">Transfer RNA — carries amino acids to ribosome</p>
+            </div>
+            <div style="background:var(--bg-alt);border-radius:var(--radius-sm);padding:1rem;border:1px solid var(--border);text-align:center">
+              <div style="font-size:1.4rem;margin-bottom:.4rem">🏭</div>
+              <strong style="font-size:.85rem">rRNA</strong>
+              <p style="font-size:.75rem">Ribosomal RNA — forms ribosomes (protein factory)</p>
+            </div>
+          </div>
+          <button class="btn btn-outline btn-sm mark-complete-btn" data-topic="biotech-dna" style="margin-top:.75rem"><i class="fa-regular fa-circle-check"></i> Mark as Read</button>
+        </div>
+
+        <!-- Genetic Engineering -->
+        <div id="genetic-eng" class="concept-card reveal">
+          <h3><div class="concept-icon" style="background:linear-gradient(135deg,#7c3aed,#a855f7)"><i class="fa-solid fa-scissors" style="color:#fff"></i></div>Genetic Engineering</h3>
+          <p style="margin-bottom:1.25rem">Genetic engineering involves deliberately modifying an organism's genome using biotechnology tools to achieve desired traits.</p>
+          <h4 style="margin-bottom:1rem">Recombinant DNA Technology — Steps</h4>
+          <div class="step-box"><div class="step-num">1</div><div class="step-content"><h5>Identify Target Gene</h5><p>Select the gene of interest (e.g., insulin gene from human genome)</p></div></div>
+          <div class="step-box"><div class="step-num">2</div><div class="step-content"><h5>Cut with Restriction Enzymes</h5><p>Molecular "scissors" cut DNA at specific sequences (e.g., EcoRI, HindIII)</p></div></div>
+          <div class="step-box"><div class="step-num">3</div><div class="step-content"><h5>Insert into Vector (Plasmid)</h5><p>Target gene inserted into a bacterial plasmid using DNA ligase ("molecular glue")</p></div></div>
+          <div class="step-box"><div class="step-num">4</div><div class="step-content"><h5>Transform into Host Cell</h5><p>Recombinant plasmid introduced into host bacterium (e.g., E. coli)</p></div></div>
+          <div class="step-box"><div class="step-num">5</div><div class="step-content"><h5>Expression & Harvest</h5><p>Host cell multiplies and produces the desired protein (e.g., human insulin = Humulin)</p></div></div>
+          <div class="info-box note">
+            <div class="info-box-title"><i class="fa-solid fa-graduation-cap"></i> UPSC Applications</div>
+            <ul>
+              <li><strong>Insulin</strong> — first recombinant DNA product (Humulin by Genentech, 1982)</li>
+              <li><strong>Bt Cotton</strong> — Bacillus thuringiensis gene inserted; produces insecticidal protein</li>
+              <li><strong>Golden Rice</strong> — Vitamin A producing gene inserted; addresses malnutrition</li>
+              <li><strong>Gene Therapy</strong> — replacing defective genes to cure genetic diseases</li>
+            </ul>
+          </div>
+          <button class="btn btn-outline btn-sm mark-complete-btn" data-topic="biotech-genetic" style="margin-top:.75rem"><i class="fa-regular fa-circle-check"></i> Mark as Read</button>
+        </div>
+
+        <!-- CRISPR -->
+        <div id="crispr" class="concept-card reveal">
+          <h3><div class="concept-icon" style="background:linear-gradient(135deg,#06b6d4,#7c3aed)"><i class="fa-solid fa-pen-nib" style="color:#fff"></i></div>CRISPR-Cas9 — Gene Editing Revolution</h3>
+          <div class="info-box key">
+            <div class="info-box-title"><i class="fa-solid fa-key"></i> What is CRISPR?</div>
+            <ul>
+              <li><strong>CRISPR</strong> = Clustered Regularly Interspaced Short Palindromic Repeats</li>
+              <li>Natural immune system of bacteria — adapted as a gene editing tool</li>
+              <li><strong>Cas9</strong> = CRISPR-associated protein 9 — acts as molecular scissors</li>
+              <li>Nobel Prize 2020 — Jennifer Doudna &amp; Emmanuelle Charpentier</li>
+              <li>Can add, remove, or modify specific DNA sequences with high precision</li>
+            </ul>
+          </div>
+          <h4 style="margin:1.25rem 0 .75rem">How CRISPR Works</h4>
+          <div class="flowchart">
+            <div class="flow-step" style="background:rgba(59,95,212,0.1);border-color:var(--primary-light)">1. Design guide RNA (gRNA) matching target DNA sequence</div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-step" style="background:rgba(124,58,237,0.1);border-color:var(--accent)">2. gRNA + Cas9 protein form complex and find target gene</div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-step" style="background:rgba(6,182,212,0.1);border-color:var(--neon)">3. Cas9 cuts both strands of DNA at the target site</div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-step" style="background:rgba(16,185,129,0.1);border-color:var(--success)">4. Cell's repair mechanism: Disable gene (NHEJ) OR Insert new gene (HDR)</div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-step" style="background:rgba(245,158,11,0.1);border-color:var(--warning)">5. Result: Gene knocked out, modified, or replaced as desired</div>
+          </div>
+          <div class="info-box warning" style="margin-top:1.25rem">
+            <div class="info-box-title"><i class="fa-solid fa-triangle-exclamation"></i> Ethical Concerns (UPSC Mains)</div>
+            <ul>
+              <li>Designer babies — selecting traits in embryos raises bioethical issues</li>
+              <li>Off-target effects — unintended genetic changes</li>
+              <li>Germline editing — heritable changes passed to future generations</li>
+              <li>He Jiankui case (2018) — Chinese scientist edited embryos illegally, sentenced to prison</li>
+            </ul>
+          </div>
+          <button class="btn btn-outline btn-sm mark-complete-btn" data-topic="biotech-crispr" style="margin-top:.75rem"><i class="fa-regular fa-circle-check"></i> Mark as Read</button>
+        </div>
+
+        <!-- Vaccines -->
+        <div id="vaccines" class="concept-card reveal">
+          <h3><div class="concept-icon" style="background:linear-gradient(135deg,#ef4444,#f59e0b)"><i class="fa-solid fa-syringe" style="color:#fff"></i></div>Vaccines — Types & Technology</h3>
+          <div class="vaccine-card"><div class="vaccine-type">Traditional</div><div class="vaccine-name">Live Attenuated Vaccines</div><div class="vaccine-desc">Weakened live pathogen. Strong immunity. Examples: BCG (TB), MMR (Measles), Polio OPV</div></div>
+          <div class="vaccine-card"><div class="vaccine-type">Traditional</div><div class="vaccine-name">Inactivated (Killed) Vaccines</div><div class="vaccine-desc">Killed pathogen. Safer, multiple doses needed. Examples: Rabies, Hepatitis A, Polio IPV, Covaxin</div></div>
+          <div class="vaccine-card"><div class="vaccine-type">Subunit / Protein</div><div class="vaccine-name">Subunit / Protein Vaccines</div><div class="vaccine-desc">Uses specific proteins of pathogen. Examples: Hepatitis B, HPV (Gardasil), Whooping Cough</div></div>
+          <div class="vaccine-card"><div class="vaccine-type">New Technology</div><div class="vaccine-name">mRNA Vaccines 🔬</div><div class="vaccine-desc">Inject mRNA instructions — cells make spike protein → immune response. No live virus. Examples: Pfizer-BioNTech, Moderna (COVID-19). First approved mRNA vaccines in history.</div></div>
+          <div class="vaccine-card"><div class="vaccine-type">New Technology</div><div class="vaccine-name">Vector Vaccines</div><div class="vaccine-desc">Use a harmless virus (adenovirus) as vector to deliver antigen. Examples: AstraZeneca (Covishield), Johnson & Johnson, Sputnik V</div></div>
+          <div class="info-box note">
+            <div class="info-box-title"><i class="fa-solid fa-india"></i> India's Vaccine Initiatives</div>
+            <ul>
+              <li><strong>Covaxin</strong> (BBV152) — developed by Bharat Biotech + ICMR; inactivated virus</li>
+              <li><strong>Covishield</strong> — AstraZeneca-Oxford vaccine manufactured by SII (Serum Institute)</li>
+              <li><strong>ZyCoV-D</strong> — Zydus Cadila; world's first DNA plasmid COVID vaccine</li>
+              <li>India is the world's largest vaccine manufacturer — "Pharmacy of the World"</li>
+              <li>CoWIN platform — digital COVID vaccination management system</li>
+            </ul>
+          </div>
+          <button class="btn btn-outline btn-sm mark-complete-btn" data-topic="biotech-vaccines" style="margin-top:.75rem"><i class="fa-regular fa-circle-check"></i> Mark as Read</button>
+        </div>
+
+        <!-- GMOs in India -->
+        <div id="gmo" class="concept-card reveal">
+          <h3><div class="concept-icon" style="background:linear-gradient(135deg,#10b981,#059669)"><i class="fa-solid fa-seedling" style="color:#fff"></i></div>GMOs in India</h3>
+          <div class="info-box key">
+            <div class="info-box-title"><i class="fa-solid fa-leaf"></i> Key GMO Facts for UPSC</div>
+            <ul>
+              <li><strong>Bt Cotton</strong> — Only approved GM crop in India (since 2002); Bacillus thuringiensis toxin gene</li>
+              <li>Bt Brinjal — approved 2010 but moratorium imposed; still not commercially cultivated</li>
+              <li><strong>GEAC</strong> — Genetic Engineering Appraisal Committee — regulatory body under MoEF</li>
+              <li>GM crops regulated under Environment Protection Act 1986</li>
+              <li>Golden Rice — contains beta-carotene; not yet approved in India</li>
+              <li>HT (Herbicide Tolerant) crops — big controversy; illegal Bt cotton variants found</li>
+            </ul>
+          </div>
+          <div class="info-box warning">
+            <div class="info-box-title"><i class="fa-solid fa-scale-balanced"></i> GM Crop Debate (Mains Answer)</div>
+            <ul>
+              <li><strong>Benefits:</strong> Higher yield, pest resistance, reduced pesticide use, drought tolerance</li>
+              <li><strong>Concerns:</strong> Biodiversity loss, monopoly (corporate seeds), unknown health effects, cross-pollination</li>
+              <li>India's approach: Cautious — approves case by case; moratorium power with Environment Ministry</li>
+            </ul>
+          </div>
+          <button class="btn btn-outline btn-sm mark-complete-btn" data-topic="biotech-gmo" style="margin-top:.75rem"><i class="fa-regular fa-circle-check"></i> Mark as Read</button>
+        </div>
+
+        <!-- PYQs -->
+        <div id="biotech-pyqs" class="concept-card reveal">
+          <h3><div class="concept-icon" style="background:linear-gradient(135deg,#7c3aed,#a855f7)"><i class="fa-solid fa-circle-question" style="color:#fff"></i></div>Previous Year Questions</h3>
+          <div class="pyq-item"><div class="year">UPSC Prelims 2022</div><p>The term 'CRISPR-Cas9' is sometimes mentioned in the context of which of the following?</p><div class="ans"><strong>Answer:</strong> Gene editing technology used to modify DNA sequences with high precision; nicknamed "Genetic Scissors"</div></div>
+          <div class="pyq-item"><div class="year">UPSC Prelims 2021</div><p>With reference to mRNA vaccines, consider: 1) They contain weakened live virus 2) They can alter human DNA. Which are correct?</p><div class="ans"><strong>Answer:</strong> Neither — mRNA vaccines don't contain live virus and cannot alter DNA (mRNA never enters cell nucleus)</div></div>
+          <div class="pyq-item"><div class="year">UPSC Prelims 2020</div><p>The genetically modified crop 'Bt Brinjal' has been developed to be resistant to which pest?</p><div class="ans"><strong>Answer:</strong> Fruit and Shoot Borer (Leucinodes orbonalis) — a major brinjal pest causing up to 70% loss</div></div>
+          <div class="pyq-item"><div class="year">UPSC Prelims 2023</div><p>Which regulatory body approves GM crops in India?</p><div class="ans"><strong>Answer:</strong> GEAC (Genetic Engineering Appraisal Committee) under Ministry of Environment, Forest &amp; Climate Change</div></div>
+          <div style="text-align:right;margin-top:1.25rem"><a href="quiz.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-circle-question"></i> Practice More</a></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="search-overlay"><div class="search-box"><div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem"><i class="fa-solid fa-search" style="color:var(--text-muted)"></i><input id="search-input" type="text" placeholder="Search topics…"/><button class="btn-icon search-close"><i class="fa-solid fa-xmark"></i></button></div><div id="search-results"></div></div></div>
+<footer><div class="container"><div class="footer-bottom"><a href="index.html" class="nav-logo"><div class="nav-logo-icon"><i class="fa-solid fa-atom"></i></div><span>SciTech UPSC</span></a><div style="display:flex;gap:1rem"><a href="space.html" class="btn btn-outline btn-sm"><i class="fa-solid fa-arrow-left"></i> Space</a><a href="it.html" class="btn btn-primary btn-sm">IT & AI <i class="fa-solid fa-arrow-right"></i></a></div></div></div></footer>
+<script src="script.js"></script>
+</body></html>

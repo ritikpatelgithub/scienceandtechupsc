@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Defence Technology | SciTech UPSC</title>
+<meta name="description" content="Defence Technology for UPSC — missiles, DRDO, nuclear doctrine, BrahMos, Agni, Prithvi series with PYQs."/>
+<link rel="stylesheet" href="style.css"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+.content-layout{display:grid;grid-template-columns:260px 1fr;gap:2rem;align-items:start}
+.sidebar{position:sticky;top:90px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;backdrop-filter:blur(12px)}
+.sidebar-title{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin-bottom:1rem}
+.sidebar-link{display:flex;align-items:center;gap:.6rem;padding:.55rem .75rem;border-radius:8px;font-size:.85rem;font-weight:500;color:var(--text-muted);transition:all var(--transition);cursor:pointer;text-decoration:none}
+.sidebar-link:hover,.sidebar-link.active{background:var(--accent-glow);color:var(--accent)}
+.sidebar-link i{width:16px;text-align:center;font-size:.8rem}
+.concept-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;margin-bottom:2rem;backdrop-filter:blur(12px)}
+.concept-card h3{margin-bottom:1.25rem;display:flex;align-items:center;gap:.75rem}
+.concept-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.missile-table{width:100%;border-collapse:collapse;font-size:.83rem;margin:1.25rem 0}
+.missile-table th{background:linear-gradient(135deg,#1e3a8a,#ef4444);color:#fff;padding:.7rem .9rem;text-align:left;font-weight:600}
+.missile-table th:first-child{border-radius:8px 0 0 0}.missile-table th:last-child{border-radius:0 8px 0 0}
+.missile-table td{padding:.7rem .9rem;border-bottom:1px solid var(--border);color:var(--text-muted)}
+.missile-table tr:hover td{background:var(--bg-alt)}
+.nuclear-stage{background:var(--bg-alt);border-radius:var(--radius-sm);padding:1.25rem;border:1px solid var(--border);margin-bottom:.75rem}
+.stage-num{display:inline-block;background:linear-gradient(135deg,var(--primary-light),var(--accent));color:#fff;border-radius:6px;padding:.15rem .5rem;font-size:.72rem;font-weight:700;margin-bottom:.4rem}
+.stage-title{font-weight:700;font-size:.95rem;margin-bottom:.3rem}
+.stage-desc{font-size:.82rem;color:var(--text-muted)}
+.drdo-card{background:var(--bg-alt);border-radius:var(--radius-sm);padding:1rem 1.25rem;border-left:3px solid var(--danger);margin-bottom:.75rem}
+.drdo-name{font-weight:700;font-size:.9rem;margin-bottom:.2rem}
+.drdo-desc{font-size:.82rem;color:var(--text-muted)}
+.pyq-item{background:var(--bg-alt);border-radius:var(--radius-sm);padding:1.1rem 1.25rem;border-left:3px solid var(--accent);margin-bottom:.75rem}
+.pyq-item .year{font-size:.72rem;font-weight:700;color:var(--accent-light);text-transform:uppercase;margin-bottom:.4rem}
+.pyq-item p{font-size:.88rem;margin-bottom:.4rem;color:var(--text)}
+.pyq-item .ans{font-size:.82rem;color:var(--text-muted)}
+@media(max-width:900px){.content-layout{grid-template-columns:1fr}.sidebar{position:static}}
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo"><div class="nav-logo-icon"><i class="fa-solid fa-atom"></i></div><span>Sci<span class="accent">Tech</span> UPSC</span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a><a href="basics.html">Basics</a><a href="space.html">Space</a>
+      <a href="biotech.html">Biotech</a><a href="it.html">IT & AI</a><a href="defence.html" class="active">Defence</a>
+      <a href="energy.html">Energy</a><a href="quiz.html">Quiz</a><a href="progress.html">Progress</a>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-icon search-trigger"><i class="fa-solid fa-search"></i></button>
+      <button class="btn-icon theme-toggle"><i class="fa-solid fa-moon theme-icon"></i></button>
+      <button class="btn-icon hamburger"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+  <a href="basics.html"><i class="fa-solid fa-flask"></i> Basics</a>
+  <a href="space.html"><i class="fa-solid fa-rocket"></i> Space</a>
+  <a href="biotech.html"><i class="fa-solid fa-dna"></i> Biotech</a>
+  <a href="it.html"><i class="fa-solid fa-microchip"></i> IT & AI</a>
+  <a href="defence.html"><i class="fa-solid fa-shield-halved"></i> Defence</a>
+  <a href="energy.html"><i class="fa-solid fa-bolt"></i> Energy</a>
+  <a href="quiz.html"><i class="fa-solid fa-circle-question"></i> Quiz</a>
+  <a href="progress.html"><i class="fa-solid fa-chart-bar"></i> Progress</a>
+</div>
+
+<section class="page-hero">
+  <div class="container page-hero-content">
+    <div class="tag"><i class="fa-solid fa-shield-halved"></i> Defence Technology</div>
+    <h1>Missiles, Nuclear & <span class="gradient-text">DRDO Innovations</span></h1>
+    <p>Complete guide to India's defence technology — missiles, nuclear doctrine, DRDO projects and strategic systems for UPSC.</p>
+    <div class="page-hero-actions">
+      <a href="#missiles" class="btn btn-primary"><i class="fa-solid fa-rocket"></i> Explore Missiles</a>
+      <button class="btn btn-outline" data-bm="defence-page" data-bm-title="Defence Technology" data-bm-url="defence.html"><i class="fa-regular fa-bookmark"></i> Bookmark</button>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="content-layout">
+      <aside class="sidebar">
+        <div class="sidebar-title">Contents</div>
+        <a class="sidebar-link" href="#missiles"><i class="fa-solid fa-rocket"></i> Missiles</a>
+        <a class="sidebar-link" href="#nuclear"><i class="fa-solid fa-atom"></i> Nuclear Programme</a>
+        <a class="sidebar-link" href="#drdo"><i class="fa-solid fa-flask-vial"></i> DRDO</a>
+        <a class="sidebar-link" href="#defence-policy"><i class="fa-solid fa-scale-balanced"></i> Defence Policy</a>
+        <a class="sidebar-link" href="#def-pyqs"><i class="fa-solid fa-circle-question"></i> PYQs</a>
+        <div style="margin-top:1.5rem;border-top:1px solid var(--border);padding-top:1.25rem">
+          <a href="quiz.html" class="btn btn-primary btn-sm" style="width:100%;justify-content:center"><i class="fa-solid fa-circle-question"></i> Take Quiz</a>
+        </div>
+      </aside>
+
+      <div>
+        <!-- Missiles -->
+        <div id="missiles" class="concept-card reveal">
+          <h3><div class="concept-icon" style="background:linear-gradient(135deg,#1e3a8a,#ef4444)"><i class="fa-solid fa-rocket" style="color:#fff"></i></div>India's Missile Systems</h3>
+          <div class="info-box key">
+            <div class="info-box-title"><i class="fa-solid fa-key"></i> IGMDP — Integrated Guided Missile Development Programme</div>
+            <ul>
+              <li>Launched <strong>1983</strong> by Dr. APJ Abdul Kalam — "Father of India's Missile Programme"</li>
+              <li>Developed 5 missiles: <strong>Prithvi</strong>, <strong>Agni</strong>, <strong>Akash</strong>, <strong>Nag</strong>, <strong>Trishul</strong></li>
+              <li>Programme formally closed in 2008 after achieving all targets</li>
+              <li>India now ranks among top 5 missile-capable nations</li>
+            </ul>
+          </div>
+          <div style="overflow-x:auto">
+            <table class="missile-table">
+              <thead><tr><th>Missile</th><th>Type</th><th>Range</th><th>Propulsion</th><th>Key Feature</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Agni-V</strong></td><td>ICBM (Surface-Air)</td><td>5,500+ km</td><td>3-stage solid</td><td>MIRV capable; covers all of China</td></tr>
+                <tr><td><strong>Agni-IV</strong></td><td>IRBM</td><td>3,500–4,000 km</td><td>2-stage solid</td><td>Road mobile; quick deployment</td></tr>
+                <tr><td><strong>Prithvi-II</strong></td><td>Surface-to-Surface</td><td>350 km</td><td>Liquid</td><td>Army's tactical nuclear-capable missile</td></tr>
+                <tr><td><strong>BrahMos</strong></td><td>Supersonic Cruise</td><td>300–800 km</td><td>2-stage</td><td>Mach 2.8; India-Russia joint (DRDO+NPO)</td></tr>
+                <tr><td><strong>Akash</strong></td><td>Surface-to-Air (SAM)</td><td>30 km</td><td>Ramjet</td><td>Air defence; can engage multiple targets</td></tr>
+                <tr><td><strong>Nag</strong></td><td>Anti-Tank (ATM)</td><td>4–7 km</td><td>Solid</td><td>Fire-and-forget; uses imaging IR seeker</td></tr>
+                <tr><td><strong>K-15 / B-05</strong></td><td>Submarine-Launched</td><td>700 km</td><td>2-stage solid</td><td>Launched from Arihant submarine (nuclear triad)</td></tr>
+                <tr><td><strong>ASAT</strong></td><td>Anti-Satellite</td><td>300 km alt</td><td>Ballistic</td><td>Mission Shakti (2019); destroyed Microsat-R</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="info-box note">
+            <div class="info-box-title"><i class="fa-solid fa-lightbulb"></i> BrahMos — World's Fastest Cruise Missile</div>
+            <ul>
+              <li>BrahMos = <strong>Bra</strong>hmaputra (India) + <strong>Mos</strong>kva (Russia) rivers</li>
+              <li>Speed: Mach 2.8 (~3,400 km/h) — nearly 3× speed of sound</li>
+              <li>Versions: Ground, Ship, Air, Submarine, Hypersonic (under development)</li>
+              <li>BrahMos-NG (Next Gen) — smaller, lighter; for fighter jets</li>
+              <li>Export to Philippines (2022) — India's first major weapons export deal</li>
+            </ul>
+          </div>
+          <button class="btn btn-outline btn-sm mark-complete-btn" data-topic="def-missiles" style="margin-top:.75rem"><i class="fa-regular fa-circle-check"></i> Mark as Read</button>
+        </div>
+
+        <!-- Nuclear -->
+        <div id="nuclear" class="concept-card reveal">
+          <h3><div class="concept-icon" style="background:linear-gradient(135deg,#7c3aed,#1e3a8a)"><i class="fa-solid fa-atom" style="color:#fff"></i></div>India's Nuclear Programme</h3>
+          <div class="info-box key">
+            <div class="info-box-title"><i class="fa-solid fa-key"></i> Key Nuclear Facts</div>
+            <ul>
+              <li><strong>Pokhran-I</strong> (Smiling Buddha) — 1974; India's first nuclear test (500m underground)</li>
+              <li><strong>Pokhran-II</strong> (Operation Shakti) — 1998; 5 tests; India declared nuclear-weapon state</li>
+              <li>India's nuclear doctrine: <strong>No First Use (NFU)</strong> + Credible Minimum Deterrence</li>
+              <li><strong>Nuclear Triad</strong> = Land (Agni) + Air (Mirage/Rafale) + Sea (Arihant submarine)</li>
+              <li>India NOT a signatory to NPT (Non-Proliferation Treaty)</li>
+              <li>India signed CTBT is still not ratified; Indo-US Civil Nuclear Deal (2008) opened civilian nuclear trade</li>
+            </ul>
+          </div>
+          <h4 style="margin:1.25rem 0 .75rem">India's 3-Stage Nuclear Power Programme</h4>
+          <div class="nuclear-stage"><div class="stage-num">Stage 1</div><div class="stage-title">Pressurised Heavy Water Reactors (PHWR) — Uranium 235</div><div class="stage-desc">Natural uranium as fuel; heavy water as moderator. Produces Plutonium-239 as by-product. Kaiga, Kakrapar, Tarapur plants. Operational now.</div></div>
+          <div class="nuclear-stage"><div class="stage-num">Stage 2</div><div class="stage-title">Fast Breeder Reactors (FBR) — Plutonium 239</div><div class="stage-desc">Uses Pu-239 from Stage 1. "Breeds" more fuel than it consumes. PFBR at Kalpakkam (under commissioning). Converts Thorium-232 to Uranium-233.</div></div>
+          <div class="nuclear-stage"><div class="stage-num">Stage 3</div><div class="stage-title">Thorium-based Advanced Reactors — Uranium 233</div><div class="stage-desc">Uses Th-232/U-233 cycle. India has world's 3rd largest Thorium reserves. Long-term energy security goal. Still in R&D phase.</div></div>
+          <div class="info-box note">
+            <div class="info-box-title"><i class="fa-solid fa-graduation-cap"></i> Why 3-Stage Programme?</div>
+            <ul>
+              <li>India has limited Uranium but HUGE Thorium reserves (Kerala coasts)</li>
+              <li>Stage 1 uses Uranium → Stage 2 breeds Plutonium → Stage 3 uses Thorium</li>
+              <li>Final goal: Energy independence using India's vast Thorium resources</li>
+            </ul>
+          </div>
+          <button class="btn btn-outline btn-sm mark-complete-btn" data-topic="def-nuclear" style="margin-top:.75rem"><i class="fa-regular fa-circle-check"></i> Mark as Read</button>
+        </div>
+
+        <!-- DRDO -->
+        <div id="drdo" class="concept-card reveal">
+          <h3><div class="concept-icon" style="background:linear-gradient(135deg,#10b981,#1e3a8a)"><i class="fa-solid fa-flask-vial" style="color:#fff"></i></div>DRDO — Defence Research & Development Organisation</div></h3>
+          <div class="info-box key">
+            <div class="info-box-title"><i class="fa-solid fa-building"></i> About DRDO</div>
+            <ul>
+              <li>Founded: <strong>1958</strong>; Headquartered in New Delhi</li>
+              <li>52+ laboratories across India; ~30,000 scientists & staff</li>
+              <li>Under Ministry of Defence; headed by Chairman (also SA to RM)</li>
+              <li>Focus: Self-reliance in defence (Aatmanirbhar Bharat)</li>
+            </ul>
+          </div>
+          <h4 style="margin:1.25rem 0 .75rem">Key DRDO Projects</h4>
+          <div class="drdo-card"><div class="drdo-name">🛡️ QRSAM (Quick Reaction Surface-to-Air Missile)</div><div class="drdo-desc">Short-range air defence; targets aircraft, helicopters, drones, cruise missiles. All-weather, all-terrain. Recently tested successfully.</div></div>
+          <div class="drdo-card"><div class="drdo-name">⚡ Hypersonic Technology Demonstrator Vehicle (HSTDV)</div><div class="drdo-desc">Scramjet-powered hypersonic vehicle; tested 2020 at Mach 6. India joins USA, Russia, China in hypersonic club.</div></div>
+          <div class="drdo-card"><div class="drdo-name">🚁 Light Combat Helicopter (LCH) — Prachand</div><div class="drdo-desc">World's only combat helicopter that can operate at Siachen glacier altitude (~5,000m). Indigenous design. Inducted into IAF 2022.</div></div>
+          <div class="drdo-card"><div class="drdo-name">🔫 ATAGS (Advanced Towed Artillery Gun System)</div><div class="drdo-desc">155mm/52 calibre artillery gun. Range 48 km (highest for any gun of its class). Fully indigenous development.</div></div>
+          <div class="drdo-card"><div class="drdo-name">🧪 Anti-COVID Drugs</div><div class="drdo-desc">2-DG (2-Deoxy-D-Glucose) — anti-COVID drug developed by DRDO & Dr. Reddy's Lab during pandemic.</div></div>
+          <button class="btn btn-outline btn-sm mark-complete-btn" data-topic="def-drdo" style="margin-top:.75rem"><i class="fa-regular fa-circle-check"></i> Mark as Read</button>
+        </div>
+
+        <!-- PYQs -->
+        <div id="def-pyqs" class="concept-card reveal">
+          <h3><div class="concept-icon" style="background:linear-gradient(135deg,#7c3aed,#a855f7)"><i class="fa-solid fa-circle-question" style="color:#fff"></i></div>Previous Year Questions</h3>
+          <div class="pyq-item"><div class="year">UPSC Prelims 2023</div><p>BrahMos supersonic cruise missile is a joint venture between India and which country?</p><div class="ans"><strong>Answer:</strong> Russia — DRDO (India) + NPO Mashinostroyeniya (Russia); named after Brahmaputra & Moskva rivers</div></div>
+          <div class="pyq-item"><div class="year">UPSC Prelims 2022</div><p>India's 3-stage nuclear power programme involves which specific fuels in sequential stages?</p><div class="ans"><strong>Answer:</strong> Stage 1: Uranium (PHWR) → Stage 2: Plutonium (FBR) → Stage 3: Thorium/Uranium-233 (Advanced reactors)</div></div>
+          <div class="pyq-item"><div class="year">UPSC Prelims 2019</div><p>India's 'Mission Shakti' in 2019 demonstrated which capability?</p><div class="ans"><strong>Answer:</strong> Anti-Satellite (ASAT) capability — destroyed Microsat-R at ~300km orbit; India became 4th ASAT nation after USA, Russia, China</div></div>
+          <div class="pyq-item"><div class="year">UPSC Prelims 2021</div><p>India's nuclear doctrine includes which of these principles? 1) No First Use 2) Massive retaliation to nuclear first strike. Which are correct?</p><div class="ans"><strong>Answer:</strong> Both 1 & 2 — India will not use nuclear weapons first but promises massive retaliation if attacked with nuclear weapons</div></div>
+          <div style="text-align:right;margin-top:1.25rem"><a href="quiz.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-circle-question"></i> Practice More</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div id="search-overlay"><div class="search-box"><div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem"><i class="fa-solid fa-search" style="color:var(--text-muted)"></i><input id="search-input" type="text" placeholder="Search topics…"/><button class="btn-icon search-close"><i class="fa-solid fa-xmark"></i></button></div><div id="search-results"></div></div></div>
+<footer><div class="container"><div class="footer-bottom"><a href="index.html" class="nav-logo"><div class="nav-logo-icon"><i class="fa-solid fa-atom"></i></div><span>SciTech UPSC</span></a><div style="display:flex;gap:1rem"><a href="it.html" class="btn btn-outline btn-sm"><i class="fa-solid fa-arrow-left"></i> IT & AI</a><a href="energy.html" class="btn btn-primary btn-sm">Energy <i class="fa-solid fa-arrow-right"></i></a></div></div></div></footer>
+<script src="script.js"></script>
+</body></html>

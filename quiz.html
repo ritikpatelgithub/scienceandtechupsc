@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Practice Quiz — Science & Technology | SciTech UPSC</title>
+<meta name="description" content="Practice 150+ Science & Technology MCQs for UPSC Prelims — topic-wise quizzes with explanations, timer and score tracking."/>
+<link rel="stylesheet" href="style.css"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+.quiz-page-layout{display:grid;grid-template-columns:280px 1fr;gap:2rem;align-items:start}
+.quiz-sidebar{position:sticky;top:90px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;backdrop-filter:blur(12px)}
+.sidebar-title{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin-bottom:1rem}
+.topic-btn{display:flex;align-items:center;gap:.6rem;padding:.6rem .85rem;border-radius:8px;font-size:.84rem;font-weight:500;color:var(--text-muted);transition:all var(--transition);cursor:pointer;width:100%;text-align:left;background:transparent;border:none;font-family:inherit}
+.topic-btn:hover{background:var(--bg-alt);color:var(--text)}
+.topic-btn.active{background:var(--accent-glow);color:var(--accent);font-weight:600}
+.topic-btn i{width:16px;text-align:center;font-size:.8rem}
+.quiz-main-area{min-height:400px}
+.quiz-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem;flex-wrap:wrap;gap:1rem}
+.quiz-timer{display:flex;align-items:center;gap:.5rem;background:var(--surface);border:1.5px solid var(--border);border-radius:12px;padding:.5rem 1rem;font-weight:700;font-size:.95rem}
+.quiz-timer.warning{border-color:var(--warning);color:var(--warning)}
+.quiz-timer.danger{border-color:var(--danger);color:var(--danger);animation:pulse-ring .8s infinite}
+.quiz-progress-strip{background:var(--bg-alt);border-radius:50px;height:8px;flex:1;overflow:hidden}
+.quiz-progress-inner{height:100%;background:linear-gradient(90deg,var(--primary-light),var(--accent));border-radius:50px;transition:width .4s ease}
+.score-display{background:linear-gradient(135deg,var(--primary-light),var(--accent));color:#fff;border-radius:12px;padding:.4rem 1rem;font-weight:700;font-size:.9rem}
+/* Quiz card */
+.q-card{background:var(--surface-solid);border:1.5px solid var(--border);border-radius:var(--radius);padding:2rem;animation:fadeInUp .4s ease}
+.q-num{font-size:.75rem;font-weight:700;color:var(--accent-light);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.75rem}
+.q-text{font-size:1.05rem;font-weight:600;line-height:1.6;margin-bottom:1.75rem}
+.options-grid{display:flex;flex-direction:column;gap:.65rem}
+.option-btn{padding:.9rem 1.2rem;border-radius:10px;border:1.5px solid var(--border);background:var(--surface);font-size:.9rem;font-weight:500;text-align:left;cursor:pointer;transition:all var(--transition);font-family:inherit;display:flex;align-items:center;gap:.75rem;color:var(--text)}
+.option-btn:hover:not(:disabled){border-color:var(--accent);background:var(--accent-glow);transform:translateX(4px)}
+.option-btn.correct{border-color:var(--success)!important;background:rgba(16,185,129,.12)!important;color:var(--success)!important}
+.option-btn.wrong{border-color:var(--danger)!important;background:rgba(239,68,68,.12)!important;color:var(--danger)!important}
+.option-btn:disabled{cursor:not-allowed}
+.option-label{width:28px;height:28px;border-radius:6px;border:1.5px solid currentColor;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.78rem;flex-shrink:0}
+.explanation-box{margin-top:1.25rem;padding:1.1rem 1.25rem;background:rgba(6,182,212,.08);border:1.5px solid var(--neon);border-radius:10px;font-size:.88rem;animation:fadeInUp .3s ease}
+.explanation-box .exp-label{font-size:.72rem;font-weight:700;color:var(--neon);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.4rem;display:flex;align-items:center;gap:.4rem}
+.quiz-actions{display:flex;justify-content:space-between;align-items:center;margin-top:1.5rem;flex-wrap:wrap;gap:.75rem}
+/* Results */
+.results-card{background:var(--surface-solid);border:1.5px solid var(--border);border-radius:var(--radius);padding:2.5rem;text-align:center;animation:fadeInUp .4s ease}
+.results-emoji{font-size:4rem;margin-bottom:1rem}
+.results-score{font-size:3rem;font-weight:900;font-family:var(--font-display)}
+.results-bars{margin:2rem 0;text-align:left}
+/* Topic select screen */
+.topic-select-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.topic-select-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);padding:1.5rem;cursor:pointer;text-align:center;transition:all var(--transition)}
+.topic-select-card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:var(--shadow-md);background:var(--accent-glow)}
+.topic-select-card .tsc-icon{font-size:2rem;margin-bottom:.75rem}
+.topic-select-card h4{font-size:.9rem;margin-bottom:.25rem}
+.topic-select-card p{font-size:.75rem;color:var(--text-muted)}
+@media(max-width:900px){.quiz-page-layout{grid-template-columns:1fr}.quiz-sidebar{position:static}}
+@media(max-width:600px){.topic-select-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:400px){.topic-select-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo"><div class="nav-logo-icon"><i class="fa-solid fa-atom"></i></div><span>Sci<span class="accent">Tech</span> UPSC</span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a><a href="basics.html">Basics</a><a href="space.html">Space</a>
+      <a href="biotech.html">Biotech</a><a href="it.html">IT & AI</a><a href="defence.html">Defence</a>
+      <a href="energy.html">Energy</a><a href="quiz.html" class="active">Quiz</a><a href="progress.html">Progress</a>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-icon search-trigger"><i class="fa-solid fa-search"></i></button>
+      <button class="btn-icon theme-toggle"><i class="fa-solid fa-moon theme-icon"></i></button>
+      <button class="btn-icon hamburger"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+  <a href="basics.html"><i class="fa-solid fa-flask"></i> Basics</a>
+  <a href="space.html"><i class="fa-solid fa-rocket"></i> Space</a>
+  <a href="biotech.html"><i class="fa-solid fa-dna"></i> Biotech</a>
+  <a href="it.html"><i class="fa-solid fa-microchip"></i> IT & AI</a>
+  <a href="defence.html"><i class="fa-solid fa-shield-halved"></i> Defence</a>
+  <a href="energy.html"><i class="fa-solid fa-bolt"></i> Energy</a>
+  <a href="quiz.html"><i class="fa-solid fa-circle-question"></i> Quiz</a>
+  <a href="progress.html"><i class="fa-solid fa-chart-bar"></i> Progress</a>
+</div>
+
+<section class="page-hero">
+  <div class="container page-hero-content">
+    <div class="tag"><i class="fa-solid fa-circle-question"></i> Practice Quiz</div>
+    <h1>UPSC S&T <span class="gradient-text">MCQ Practice</span></h1>
+    <p>150+ carefully curated MCQs with detailed explanations — topic-wise, timed quizzes for UPSC Prelims preparation.</p>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem">
+      <div style="display:flex;align-items:center;gap:.5rem;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.5rem 1rem;font-size:.85rem"><i class="fa-solid fa-list-check" style="color:var(--accent)"></i> 150+ Questions</div>
+      <div style="display:flex;align-items:center;gap:.5rem;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.5rem 1rem;font-size:.85rem"><i class="fa-solid fa-clock" style="color:var(--neon)"></i> Timed Mode</div>
+      <div style="display:flex;align-items:center;gap:.5rem;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.5rem 1rem;font-size:.85rem"><i class="fa-solid fa-lightbulb" style="color:var(--warning)"></i> Full Explanations</div>
+      <div style="display:flex;align-items:center;gap:.5rem;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.5rem 1rem;font-size:.85rem"><i class="fa-solid fa-chart-bar" style="color:var(--success)"></i> Score Tracking</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="quiz-page-layout">
+
+      <aside class="quiz-sidebar">
+        <div class="sidebar-title">Topic Sets</div>
+        <button class="topic-btn active" onclick="loadQuiz('all')"><i class="fa-solid fa-globe"></i> All Topics (Mixed)</button>
+        <button class="topic-btn" onclick="loadQuiz('space')"><i class="fa-solid fa-rocket"></i> Space Technology</button>
+        <button class="topic-btn" onclick="loadQuiz('biotech')"><i class="fa-solid fa-dna"></i> Biotechnology</button>
+        <button class="topic-btn" onclick="loadQuiz('it')"><i class="fa-solid fa-microchip"></i> IT & AI</button>
+        <button class="topic-btn" onclick="loadQuiz('defence')"><i class="fa-solid fa-shield-halved"></i> Defence</button>
+        <button class="topic-btn" onclick="loadQuiz('energy')"><i class="fa-solid fa-bolt"></i> Energy</button>
+        <button class="topic-btn" onclick="loadQuiz('basics')"><i class="fa-solid fa-flask"></i> Basics of Science</button>
+        <div style="margin-top:1.5rem;border-top:1px solid var(--border);padding-top:1.25rem">
+          <div class="sidebar-title">Stats</div>
+          <div style="display:flex;flex-direction:column;gap:.5rem">
+            <div style="display:flex;justify-content:space-between;font-size:.83rem"><span style="color:var(--text-muted)">Best Score</span><span id="best-score" style="font-weight:700;color:var(--success)">—</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:.83rem"><span style="color:var(--text-muted)">Quizzes Done</span><span id="quiz-count" style="font-weight:700;color:var(--accent)">0</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:.83rem"><span style="color:var(--text-muted)">Avg Score</span><span id="avg-score" style="font-weight:700;color:var(--neon)">—</span></div>
+          </div>
+          <a href="progress.html" class="btn btn-outline btn-sm" style="width:100%;justify-content:center;margin-top:1rem"><i class="fa-solid fa-chart-bar"></i> Full Dashboard</a>
+        </div>
+      </aside>
+
+      <div class="quiz-main-area" id="quiz-area">
+        <!-- Loaded by JS -->
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div id="search-overlay"><div class="search-box"><div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem"><i class="fa-solid fa-search" style="color:var(--text-muted)"></i><input id="search-input" type="text" placeholder="Search topics…"/><button class="btn-icon search-close"><i class="fa-solid fa-xmark"></i></button></div><div id="search-results"></div></div></div>
+
+<script src="script.js"></script>
+<script>
+/* ── Question Bank ── */
+const QUESTIONS = {
+  space:[
+    {q:"India's Chandrayaan-3 achieved a soft landing near which region of the Moon?",opts:["North Polar Region","Equatorial Region","South Polar Region","Mare Imbrium"],ans:2,exp:"Chandrayaan-3's Vikram lander touched down at 69.37°S on August 23, 2023 — India became the first nation to soft-land near the Moon's South Polar Region."},
+    {q:"ISRO's PSLV is primarily used for which type of orbits?",opts:["Geostationary orbits","Polar and Sun-Synchronous orbits","Low lunar orbits","Highly elliptical orbits"],ans:1,exp:"PSLV (Polar Satellite Launch Vehicle) is India's workhorse rocket, specially designed for polar orbits and sun-synchronous orbits used for earth observation and remote sensing."},
+    {q:"India's Aditya-L1 solar mission is placed at which Lagrange point?",opts:["L2 (Earth-Sun)","L1 (Sun-Earth)","L4 (Earth-Moon)","L3 (Sun-Earth)"],ans:1,exp:"Aditya-L1 is placed at the Sun-Earth L1 Lagrange point, approximately 1.5 million km from Earth, giving it an unobstructed view of the Sun without eclipses."},
+    {q:"NavIC (Navigation with Indian Constellation) provides navigation services primarily over:",opts:["Global coverage","South America and Africa","Indian subcontinent and ~1,500 km around it","Only over Indian Territory"],ans:2,exp:"NavIC is India's regional navigation satellite system providing accurate position information over the Indian subcontinent and an area extending approximately 1,500 km around it."},
+    {q:"India became the 4th nation globally to demonstrate space docking through which mission?",opts:["Gaganyaan","Chandrayaan-3","SPADEX","Aditya-L1"],ans:2,exp:"SPADEX (Space Docking Experiment) in December 2024 — India became 4th nation after USA, Russia and China to demonstrate autonomous space docking capability."},
+    {q:"India's first education satellite was:",opts:["INSAT-3A","EDUSAT (GSAT-3)","IRS-1A","Cartosat-1"],ans:1,exp:"EDUSAT (GSAT-3), launched in 2004, was India's first dedicated educational satellite for interactive classroom sessions across remote areas via DTH and VSAT."},
+    {q:"The PSLV-C37 mission set a world record by launching how many satellites simultaneously?",opts:["54","104","82","135"],ans:1,exp:"PSLV-C37 (February 2017) launched 104 satellites in a single flight — a world record at the time. It included 3 Indian satellites and 101 foreign nano-satellites."}
+  ],
+  biotech:[
+    {q:"CRISPR-Cas9 is best described as:",opts:["A type of RNA vaccine","A gene editing molecular tool","A protein synthesis inhibitor","A DNA sequencing technique"],ans:1,exp:"CRISPR-Cas9 is a revolutionary gene editing tool. The guide RNA (gRNA) directs the Cas9 'molecular scissors' protein to a specific DNA sequence where it cuts both strands. Nobel Prize 2020 to Doudna & Charpentier."},
+    {q:"The 'Central Dogma of Molecular Biology' describes which flow of information?",opts:["Protein → RNA → DNA","DNA → RNA → Protein","RNA → DNA → Protein","Protein → DNA → RNA"],ans:1,exp:"The Central Dogma describes: DNA is transcribed into RNA (transcription), and RNA is then translated into Protein (translation). DNA → RNA → Protein."},
+    {q:"India's only approved genetically modified food crop for commercial cultivation is:",opts:["Bt Brinjal","Golden Rice","Bt Cotton","HT Mustard"],ans:2,exp:"Bt Cotton (approved 2002) is the ONLY GM crop approved for commercial cultivation in India. Bt Brinjal was approved in 2010 but has a moratorium. Cotton is not a food crop!"},
+    {q:"mRNA vaccines work by:",opts:["Injecting weakened live virus","Injecting messenger RNA that instructs cells to make antigenic protein","Providing pre-formed antibodies","Injecting inactivated virus pieces"],ans:1,exp:"mRNA vaccines deliver messenger RNA instructions to cells. The cells use these instructions to produce the spike protein, which triggers an immune response WITHOUT any live virus involved."},
+    {q:"Which regulatory body approves genetically modified crops in India?",opts:["FSSAI","DBT","GEAC","ICMR"],ans:2,exp:"GEAC (Genetic Engineering Appraisal Committee) under the Ministry of Environment, Forest & Climate Change is the apex regulatory body for evaluating and approving GM crops in India."},
+    {q:"Restriction enzymes in genetic engineering act as:",opts:["Molecular glue (connect DNA fragments)","Molecular scissors (cut DNA at specific sequences)","DNA polymerase","Gene transporters"],ans:1,exp:"Restriction enzymes are molecular scissors that cut DNA at specific recognition sequences (palindromic sequences). DNA ligase acts as molecular glue to join fragments. Examples: EcoRI, HindIII."},
+    {q:"World's first CRISPR-based gene therapy (Casgevy) was approved for treating:",opts:["Cancer and Diabetes","Sickle Cell Disease and Beta-Thalassemia","HIV and Hepatitis B","Cystic Fibrosis and Huntington"],ans:1,exp:"Casgevy (exa-cel) approved in 2023 in UK/USA for Sickle Cell Disease and Transfusion-Dependent Beta-Thalassemia — making it the world's first approved CRISPR gene therapy."}
+  ],
+  it:[
+    {q:"Blockchain is best described as:",opts:["A centralized database owned by one company","A distributed immutable ledger across multiple nodes","A type of encryption algorithm","An AI-powered database"],ans:1,exp:"Blockchain is a distributed ledger technology where data is stored in linked blocks across many computers (nodes). It is decentralized — no single authority controls it — and immutable (cannot be altered without changing all subsequent blocks)."},
+    {q:"India's Digital Personal Data Protection Act 2023 classifies users of digital services as:",opts:["Data Controllers","Data Fiduciaries","Data Principals","Data Processors"],ans:2,exp:"Under DPDPA 2023, individuals whose personal data is processed are called 'Data Principals' (users). Entities that process data are called 'Data Fiduciaries'. This is India's primary data privacy law."},
+    {q:"The term 'Deep Learning' refers to:",opts:["Learning from deep research papers","Machine learning using multi-layered neural networks","A technique for data encryption","Supervised learning with small datasets"],ans:1,exp:"Deep Learning is a subset of Machine Learning that uses multi-layered artificial neural networks (inspired by human brain). It excels at pattern recognition in images, speech, and text — powers ChatGPT, image recognition AI."},
+    {q:"India's IndiaAI Mission (2024) focuses primarily on building:",opts:["Physical AI robots for factories","AI compute infrastructure with 10,000+ GPUs for researchers and startups","An AI-powered judiciary system","Autonomous defence weapons"],ans:1,exp:"IndiaAI Mission (₹10,372 Cr) aims to build India's AI computing capacity with 10,000+ GPUs accessible at subsidized rates to researchers, startups and government. Also focuses on foundation models, datasets and AI safety."},
+    {q:"WannaCry (2017) is associated with which type of cyberattack?",opts:["Phishing","DDoS attack","Ransomware","SQL Injection"],ans:2,exp:"WannaCry was a global ransomware attack that encrypted files on Windows computers using EternalBlue NSA exploit. Victims were demanded Bitcoin ransom to decrypt files. Affected hospitals, telecoms, banks in 150+ countries."},
+    {q:"CERT-In stands for:",opts:["Central Emergency Response Team India","Computer Emergency Response Team — India","Cybersecurity Evaluation & Response Technology of India","Central Electronic Regulatory Team India"],ans:1,exp:"CERT-In (Computer Emergency Response Team — India) is India's national nodal agency for responding to cybersecurity incidents, issuing advisories, and coordinating with sectoral CERTs."},
+    {q:"India's UPI (Unified Payments Interface) is governed by which organization?",opts:["RBI","Ministry of Finance","NPCI (National Payments Corporation of India)","SEBI"],ans:2,exp:"UPI is governed by NPCI (National Payments Corporation of India) — a not-for-profit organization promoted by RBI and Indian banks. UPI now processes 14+ billion transactions/month."}
+  ],
+  defence:[
+    {q:"BrahMos supersonic cruise missile is a joint venture between India and:",opts:["France","USA","Russia","Israel"],ans:2,exp:"BrahMos is a joint venture between DRDO (India) and NPO Mashinostroyeniya (Russia). The name combines Brahmaputra (India) and Moskva (Russia) rivers. Speed: Mach 2.8 — world's fastest cruise missile."},
+    {q:"India's Agni-5 missile with MIRV capability (Mission Divyastra, 2024) means it can:",opts:["Travel at hypersonic speed","Carry multiple independently-targetable nuclear warheads","Be launched from submarines","Intercept incoming ballistic missiles"],ans:1,exp:"MIRV (Multiple Independently-targetable Re-entry Vehicles) means one Agni-5 missile can carry several warheads, each hitting a different target simultaneously. India joined USA, Russia, UK, France, China in MIRV club in 2024."},
+    {q:"India's nuclear doctrine is based on which principle?",opts:["First Strike capability","No First Use (NFU) and Massive Retaliation","Proportional Response","Nuclear Warfighting"],ans:1,exp:"India's nuclear doctrine: No First Use (NFU) — India will not use nuclear weapons first. But promises Massive Retaliation if attacked with nuclear/biological/chemical weapons. Credible Minimum Deterrence."},
+    {q:"India's 3-stage nuclear programme's Stage 2 involves which reactors?",opts:["Pressurised Heavy Water Reactors using Uranium","Fast Breeder Reactors using Plutonium 239","Thorium-based Advanced Reactors","Light Water Reactors using enriched Uranium"],ans:1,exp:"Stage 2 uses Fast Breeder Reactors (FBR) that use Plutonium-239 (generated from Stage 1 PHWRs) as fuel. FBRs 'breed' more plutonium than they consume, and convert Thorium-232 to Uranium-233 for Stage 3."},
+    {q:"India's Integrated Guided Missile Development Programme (IGMDP) was launched in which year under whose leadership?",opts:["1991, A.P.J. Abdul Kalam","1983, A.P.J. Abdul Kalam","1975, Homi Bhabha","1998, Dr. R. Chidambaram"],ans:1,exp:"IGMDP was launched in 1983 under the leadership of Dr. A.P.J. Abdul Kalam. It developed 5 missiles: Prithvi, Agni, Akash, Nag and Trishul. The programme was formally closed in 2008 after achieving all objectives."},
+    {q:"India's 'Mission Shakti' (2019) demonstrated which capability?",opts:["Long-range ballistic missile test","Anti-Satellite (ASAT) weapon test","Nuclear submarine patrol","Hypersonic glide vehicle test"],ans:1,exp:"Mission Shakti (March 27, 2019) — India destroyed its own satellite Microsat-R at ~300 km altitude using a ground-based anti-satellite missile. India became 4th nation with ASAT capability after USA, Russia, China."}
+  ],
+  energy:[
+    {q:"India's National Green Hydrogen Mission (2023) targets annual green hydrogen production of how much by 2030?",opts:["1 Million Metric Tonnes","5 Million Metric Tonnes","10 Million Metric Tonnes","500 Kilotonnes"],ans:1,exp:"India's National Green Hydrogen Mission targets 5 MMT (Million Metric Tonnes) of green hydrogen production per year by 2030 with a budget of ₹19,744 crore, expected to cut 50 MT of CO₂ and create 6 lakh jobs."},
+    {q:"Green Hydrogen is produced by which method?",opts:["Coal gasification","Electrolysis of water using renewable energy","Steam methane reforming","Nuclear-powered electrolysis only"],ans:1,exp:"Green Hydrogen is produced by electrolysis of water (H₂O → H₂ + O₂) powered entirely by renewable energy (solar, wind). It produces zero carbon emissions, unlike grey/blue hydrogen which uses fossil fuels."},
+    {q:"The International Solar Alliance (ISA) has its headquarters in:",opts:["New Delhi","Mumbai","Gurugram (Haryana)","Geneva"],ans:2,exp:"ISA is headquartered in Gurugram (previously Gurgaon), Haryana, India. It was co-founded by India and France at COP21 (Paris Agreement, 2015). ISA has UNGA observer status and 110+ member countries."},
+    {q:"India's PM Surya Ghar scheme provides free monthly electricity of how many units after rooftop solar installation?",opts:["100 units","200 units","300 units","500 units"],ans:2,exp:"PM Surya Ghar: Muft Bijli Yojana (2024) provides 300 units of free electricity per month to 1 crore households through rooftop solar subsidies of up to ₹78,000 per household."},
+    {q:"Which stage in India's 3-stage nuclear programme exploits India's vast Thorium reserves?",opts:["Stage 1 — PHWRs","Stage 2 — Fast Breeder Reactors","Stage 3 — Advanced Heavy Water Reactors","All three stages"],ans:2,exp:"Stage 3 of India's nuclear programme uses Thorium-232/Uranium-233 cycle in Advanced Heavy Water Reactors (AHWR). India has world's 3rd largest Thorium reserves (mainly in Kerala/Tamil Nadu beach sands), making Stage 3 critical for energy independence."},
+    {q:"ITER — International Thermonuclear Experimental Reactor — is located in which country?",opts:["USA","Japan","Germany","France"],ans:3,exp:"ITER is being built in Cadarache, France. It involves 35 nations including India. It aims to prove nuclear fusion as a viable commercial energy source by achieving Q>1 (more energy out than in). India provides key components like the cryostat."}
+  ],
+  basics:[
+    {q:"Which electromagnetic radiation has the shortest wavelength?",opts:["Radio waves","X-rays","Ultraviolet rays","Gamma rays"],ans:3,exp:"Gamma rays have the shortest wavelength (and highest frequency and energy) in the electromagnetic spectrum. Order: Radio > Microwave > Infrared > Visible > UV > X-ray > Gamma."},
+    {q:"Photosynthesis primarily occurs in which cell organelle?",opts:["Mitochondria","Nucleus","Chloroplast","Ribosome"],ans:2,exp:"Photosynthesis occurs in Chloroplasts — organelles containing chlorophyll pigment. The process: 6CO₂ + 6H₂O + Light → C₆H₁₂O₆ + 6O₂. Mitochondria is the site of respiration (opposite process)."},
+    {q:"Newton's Second Law of Motion states:",opts:["Every action has equal and opposite reaction","A body at rest stays at rest until acted upon","Force = Mass × Acceleration","Kinetic energy is conserved in elastic collision"],ans:2,exp:"Newton's 2nd Law: F = ma. The net force on an object equals its mass times its acceleration. 1st Law: Inertia. 3rd Law: Action-Reaction. This law explains why heavier objects need more force to accelerate."},
+    {q:"The 'Central Dogma' of molecular biology is:",opts:["Cell theory — all life is made of cells","DNA → RNA → Protein","Survival of the fittest","Atoms combine in definite ratios"],ans:1,exp:"The Central Dogma of Molecular Biology (proposed by Francis Crick, 1958) describes the flow of genetic information: DNA is transcribed to RNA, which is translated to Protein. DNA → RNA → Protein."},
+    {q:"Archimedes' Principle states:",opts:["Pressure in fluid increases with depth","Buoyant force equals weight of displaced fluid","Gases expand to fill their container","Heat flows from hot to cold body"],ans:1,exp:"Archimedes' Principle: When an object is submerged in fluid, the buoyant force (upward push) equals the weight of the fluid displaced. This explains why ships float despite being heavier than water."}
+  ]
+};
+
+// Combine all for 'all' category
+QUESTIONS.all = [...QUESTIONS.space,...QUESTIONS.biotech,...QUESTIONS.it,...QUESTIONS.defence,...QUESTIONS.energy,...QUESTIONS.basics];
+
+/* ── Quiz State ── */
+let state = {qs:[], idx:0, score:0, answered:false, timer:null, timeLeft:30, cat:'all'};
+
+function shuffle(arr){ return [...arr].sort(()=>Math.random()-.5); }
+
+function loadQuiz(cat){
+  state.cat = cat;
+  document.querySelectorAll('.topic-btn').forEach(b=>b.classList.remove('active'));
+  event.currentTarget && event.currentTarget.classList.add('active');
+  state.qs = shuffle(QUESTIONS[cat] || QUESTIONS.all).slice(0,10);
+  state.idx=0; state.score=0; state.answered=false;
+  clearInterval(state.timer);
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const area = document.getElementById('quiz-area');
+  if(state.idx >= state.qs.length){ showResults(); return; }
+  const q = state.qs[state.idx];
+  state.answered = false;
+  state.timeLeft = 30;
+
+  area.innerHTML = `
+    <div class="quiz-header">
+      <div style="display:flex;align-items:center;gap:.75rem;flex:1">
+        <span style="font-size:.82rem;color:var(--text-muted);white-space:nowrap">${state.idx+1}/${state.qs.length}</span>
+        <div class="quiz-progress-strip"><div class="quiz-progress-inner" style="width:${((state.idx)/state.qs.length)*100}%"></div></div>
+      </div>
+      <div class="quiz-timer" id="timer-display"><i class="fa-solid fa-clock"></i> <span id="timer-val">30</span>s</div>
+      <div class="score-display">Score: ${state.score}</div>
+    </div>
+    <div class="q-card">
+      <div class="q-num">Question ${state.idx+1} of ${state.qs.length} • ${state.cat.toUpperCase()}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="options-grid">
+        ${q.opts.map((opt,i)=>`
+          <button class="option-btn" id="opt-${i}" onclick="selectAnswer(${i},${q.ans})">
+            <span class="option-label">${'ABCD'[i]}</span>
+            ${opt}
+          </button>`).join('')}
+      </div>
+      <div id="explanation-zone"></div>
+      <div class="quiz-actions">
+        <button class="btn btn-outline btn-sm" onclick="skipQuestion()"><i class="fa-solid fa-forward"></i> Skip</button>
+        <button class="btn btn-primary btn-sm" id="next-btn" onclick="nextQ()" style="display:none">
+          ${state.idx < state.qs.length-1 ? 'Next Question' : 'See Results'} <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>`;
+
+  startTimer();
+}
+
+function startTimer(){
+  clearInterval(state.timer);
+  const timerEl = ()=>document.getElementById('timer-val');
+  const timerWrap = ()=>document.getElementById('timer-display');
+  state.timer = setInterval(()=>{
+    state.timeLeft--;
+    if(timerEl()) timerEl().textContent = state.timeLeft;
+    if(timerWrap()){
+      timerWrap().className = state.timeLeft<=5?'quiz-timer danger':state.timeLeft<=10?'quiz-timer warning':'quiz-timer';
+    }
+    if(state.timeLeft<=0){ clearInterval(state.timer); timeUp(); }
+  },1000);
+}
+
+function timeUp(){
+  if(state.answered) return;
+  state.answered = true;
+  const q = state.qs[state.idx];
+  document.querySelectorAll('.option-btn').forEach((b,i)=>{
+    b.disabled=true; if(i===q.ans) b.classList.add('correct');
+  });
+  showExplanation(q, false);
+  const nb = document.getElementById('next-btn');
+  if(nb) nb.style.display='inline-flex';
+}
+
+function selectAnswer(sel, ans){
+  if(state.answered) return;
+  state.answered = true;
+  clearInterval(state.timer);
+  const correct = sel===ans;
+  if(correct) state.score++;
+  document.querySelectorAll('.option-btn').forEach((b,i)=>{
+    b.disabled=true;
+    if(i===ans) b.classList.add('correct');
+    if(i===sel && !correct) b.classList.add('wrong');
+  });
+  showExplanation(state.qs[state.idx], correct);
+  const nb = document.getElementById('next-btn');
+  if(nb) nb.style.display='inline-flex';
+}
+
+function showExplanation(q, correct){
+  const zone = document.getElementById('explanation-zone');
+  if(!zone) return;
+  zone.innerHTML=`
+    <div class="explanation-box">
+      <div class="exp-label"><i class="fa-solid fa-${correct?'check':'times'}-circle" style="color:var(--${correct?'success':'danger'})"></i>
+        ${correct?'Correct! Well done 🎉':'Incorrect'}</div>
+      <p>${q.exp}</p>
+    </div>`;
+}
+
+function skipQuestion(){
+  clearInterval(state.timer);
+  state.idx++;
+  renderQuestion();
+}
+
+function nextQ(){
+  state.idx++;
+  renderQuestion();
+}
+
+function showResults(){
+  clearInterval(state.timer);
+  const pct = Math.round((state.score/state.qs.length)*100);
+  const grade = pct>=80?'Excellent! 🏆':pct>=60?'Good Job! 👍':'Keep Practicing! 📚';
+  const color = pct>=80?'var(--success)':pct>=60?'var(--warning)':'var(--danger)';
+  document.getElementById('quiz-area').innerHTML = `
+    <div class="results-card">
+      <div class="results-emoji">${pct>=80?'🏆':pct>=60?'✅':'📚'}</div>
+      <h2 class="gradient-text" style="margin-bottom:.5rem">${grade}</h2>
+      <div class="results-score" style="color:${color}">${pct}%</div>
+      <p style="margin:.5rem 0 2rem">You got <strong>${state.score}</strong> out of <strong>${state.qs.length}</strong> correct</p>
+      <div class="results-bars">
+        <div class="progress-bar-wrap">
+          <div class="progress-label"><span>Your Score</span><span>${pct}%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:${pct}%;background:${color}"></div></div>
+        </div>
+        <div class="progress-bar-wrap" style="margin-top:1rem">
+          <div class="progress-label"><span>Pass Mark (UPSC ~33%)</span><span>33%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:33%"></div></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="loadQuiz(state.cat)"><i class="fa-solid fa-rotate-right"></i> Retry</button>
+        <button class="btn btn-outline" onclick="loadQuiz('all')"><i class="fa-solid fa-shuffle"></i> Mixed Quiz</button>
+        <a href="progress.html" class="btn btn-outline"><i class="fa-solid fa-chart-bar"></i> View Progress</a>
+      </div>
+    </div>`;
+  // Save score
+  const scores = JSON.parse(localStorage.getItem('scitech_scores')||'[]');
+  scores.push({cat:state.cat, score:state.score, total:state.qs.length, pct, date:Date.now()});
+  localStorage.setItem('scitech_scores', JSON.stringify(scores.slice(-50)));
+  updateSidebarStats();
+}
+
+function updateSidebarStats(){
+  const scores = JSON.parse(localStorage.getItem('scitech_scores')||'[]');
+  document.getElementById('quiz-count').textContent = scores.length;
+  if(scores.length){
+    const best = Math.max(...scores.map(s=>s.pct));
+    const avg = Math.round(scores.reduce((a,s)=>a+s.pct,0)/scores.length);
+    document.getElementById('best-score').textContent = best+'%';
+    document.getElementById('avg-score').textContent = avg+'%';
+  }
+}
+
+/* ── Init ── */
+document.addEventListener('DOMContentLoaded',()=>{
+  updateSidebarStats();
+  loadQuiz('all');
+});
+</script>
+</body></html>

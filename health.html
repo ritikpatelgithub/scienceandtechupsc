@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Health & Medicine | SciTech UPSC</title>
+<meta name="description" content="Health Technology for UPSC — vaccines, mRNA, public health, medical innovations, ICMR, telemedicine and PYQs."/>
+<link rel="stylesheet" href="style.css"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+.content-layout{display:grid;grid-template-columns:260px 1fr;gap:2rem;align-items:start}
+.sidebar{position:sticky;top:90px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;backdrop-filter:blur(12px)}
+.sidebar-title{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin-bottom:1rem}
+.sidebar-link{display:flex;align-items:center;gap:.6rem;padding:.55rem .75rem;border-radius:8px;font-size:.85rem;font-weight:500;color:var(--text-muted);transition:all var(--transition);cursor:pointer;text-decoration:none}
+.sidebar-link:hover,.sidebar-link.active{background:var(--accent-glow);color:var(--accent)}
+.sidebar-link i{width:16px;text-align:center;font-size:.8rem}
+.concept-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;margin-bottom:2rem;backdrop-filter:blur(12px)}
+.concept-card h3{margin-bottom:1.25rem;display:flex;align-items:center;gap:.75rem}
+.concept-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.innovation-card{background:var(--bg-alt);border-radius:var(--radius-sm);padding:1.1rem 1.25rem;border-left:3px solid var(--danger);margin-bottom:.75rem}
+.innovation-name{font-weight:700;font-size:.9rem;margin-bottom:.25rem}
+.innovation-desc{font-size:.82rem;color:var(--text-muted)}
+.pyq-item{background:var(--bg-alt);border-radius:var(--radius-sm);padding:1.1rem 1.25rem;border-left:3px solid var(--accent);margin-bottom:.75rem}
+.pyq-item .year{font-size:.72rem;font-weight:700;color:var(--accent-light);text-transform:uppercase;margin-bottom:.4rem}
+.pyq-item p{font-size:.88rem;margin-bottom:.4rem;color:var(--text)}
+.pyq-item .ans{font-size:.82rem;color:var(--text-muted)}
+@media(max-width:900px){.content-layout{grid-template-columns:1fr}.sidebar{position:static}}
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo"><div class="nav-logo-icon"><i class="fa-solid fa-atom"></i></div><span>Sci<span class="accent">Tech</span> UPSC</span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a><a href="basics.html">Basics</a><a href="space.html">Space</a>
+      <a href="biotech.html">Biotech</a><a href="it.html">IT & AI</a><a href="defence.html">Defence</a>
+      <a href="energy.html">Energy</a><a href="quiz.html">Quiz</a><a href="progress.html">Progress</a>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-icon search-trigger"><i class="fa-solid fa-search"></i></button>
+      <button class="btn-icon theme-toggle"><i class="fa-solid fa-moon theme-icon"></i></button>
+      <button class="btn-icon hamburger"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+  <a href="basics.html"><i class="fa-solid fa-flask"></i> Basics</a>
+  <a href="space.html"><i class="fa-solid fa-rocket"></i> Space</a>
+  <a href="biotech.html"><i class="fa-solid fa-dna"></i> Biotech</a>
+  <a href="it.html"><i class="fa-solid fa-microchip"></i> IT & AI</a>
+  <a href="defence.html"><i class="fa-solid fa-shield-halved"></i> Defence</a>
+  <a href="energy.html"><i class="fa-solid fa-bolt"></i> Energy</a>
+  <a href="quiz.html"><i class="fa-solid fa-circle-question"></i> Quiz</a>
+  <a href="progress.html"><i class="fa-solid fa-chart-bar"></i> Progress</a>
+</div>
+
+<section class="page-hero">
+  <div class="container page-hero-content">
+    <div class="tag"><i class="fa-solid fa-heart-pulse"></i> Health & Medicine</div>
+    <h1>Health Technology & <span class="gradient-text">Medical Innovations</span></h1>
+    <p>From mRNA vaccines to telemedicine — master health technology for UPSC with key schemes, institutions and innovations.</p>
+    <div class="page-hero-actions">
+      <a href="#pub-health" class="btn btn-primary"><i class="fa-solid fa-heart-pulse"></i> Explore</a>
+      <button class="btn btn-outline" data-bm="health-page" data-bm-title="Health & Medicine" data-bm-url="health.html"><i class="fa-regular fa-bookmark"></i> Bookmark</button>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="content-layout">
+      <aside class="sidebar">
+        <div class="sidebar-title">Contents</div>
+        <a class="sidebar-link" href="#pub-health"><i class="fa-solid fa-hospital"></i> Public Health</a>
+        <a class="sidebar-link" href="#med-innovations"><i class="fa-solid fa-microscope"></i> Medical Innovations</a>
+        <a class="sidebar-link" href="#digital-health"><i class="fa-solid fa-mobile-screen"></i> Digital Health</a>
+        <a class="sidebar-link" href="#health-schemes"><i class="fa-solid fa-flag"></i> India's Health Schemes</a>
+        <a class="sidebar-link" href="#health-pyqs"><i class="fa-solid fa-circle-question"></i> PYQs</a>
+        <div style="margin-top:1.5rem;border-top:1px solid var(--border);padding-top:1.25rem">
+          <a href="quiz.html" class="btn btn-primary btn-sm" style="width:100%;justify-content:center"><i class="fa-solid fa-circle-question"></i> Take Quiz</a>
+        </div>
+      </aside>
+
+      <div>
+        <div id="pub-health" class="concept-card reveal">
+          <h3><div class="concept-icon" style="background:linear-gradient(135deg,#ef4444,#f59e0b)"><i class="fa-solid fa-hospital" style="color:#fff"></i></div>Public Health Technology</h3>
+          <div class="info-box key">
+            <div class="info-box-title"><i class="fa-solid fa-key"></i> Key Institutions</div>
+            <ul>
+              <li><strong>ICMR</strong> — Indian Council of Medical Research; apex body for biomedical research</li>
+              <li><strong>AIIMS</strong> — All India Institutes of Medical Sciences; new AIIMS in 22 cities</li>
+              <li><strong>NCDC</strong> — National Centre for Disease Control; disease surveillance</li>
+              <li><strong>WHO</strong> — World Health Organization; UN agency; "Health for All"</li>
+              <li>India's life expectancy: ~70 years; IMR: ~28/1000 live births (improved significantly)</li>
+            </ul>
+          </div>
+          <div class="info-box note">
+            <div class="info-box-title"><i class="fa-solid fa-chart-line"></i> India's Health Achievements</div>
+            <ul>
+              <li>Eradicated <strong>Polio</strong> (2014) — certified by WHO; one of largest vaccination campaigns</li>
+              <li>Eradicated <strong>Guinea Worm</strong> disease; near elimination of Leprosy and Kala-Azar</li>
+              <li>Pulse Polio campaign — largest mass immunization programme in history</li>
+              <li>COVID-19 vaccination — largest drive ever; 2.2 billion doses administered</li>
+            </ul>
+          </div>
+          <button class="btn btn-outline btn-sm mark-complete-btn" data-topic="health-public" style="margin-top:.75rem"><i class="fa-regular fa-circle-check"></i> Mark as Read</button>
+        </div>
+
+        <div id="med-innovations" class="concept-card reveal">
+          <h3><div class="concept-icon" style="background:linear-gradient(135deg,#7c3aed,#ef4444)"><i class="fa-solid fa-microscope" style="color:#fff"></i></div>Medical Innovations</h3>
+          <div class="innovation-card"><div class="innovation-name">🧬 mRNA Technology</div><div class="innovation-desc">Messenger RNA instructs cells to produce proteins triggering immunity. Pfizer & Moderna COVID vaccines proven mRNA technology works. Now being developed for cancer vaccines, HIV, influenza, and more.</div></div>
+          <div class="innovation-card"><div class="innovation-name">🤖 Robotic Surgery</div><div class="innovation-desc">Da Vinci System — surgeon controls robotic arms for precise minimally invasive surgery. Smaller cuts, faster recovery, less blood loss. Used in cardiac, urology, gynaecology surgeries.</div></div>
+          <div class="innovation-card"><div class="innovation-name">🖨️ 3D Bioprinting</div><div class="innovation-desc">Printing 3D structures using living cells as "ink". Goal: printing organs (kidney, liver) for transplant. Currently: printing skin for burns, cartilage, small blood vessels. India's own 3D bioprinting research emerging.</div></div>
+          <div class="innovation-card"><div class="innovation-name">🧪 CRISPR for Disease</div><div class="innovation-desc">Sickle Cell Disease cure using CRISPR — approved 2023 (Casgevy/Exa-cel) — world's first CRISPR therapy. India has high sickle cell burden especially in tribal populations.</div></div>
+          <div class="innovation-card"><div class="innovation-name">💊 Personalized Medicine</div><div class="innovation-desc">Genomics-based treatment — tailor drugs to patient's specific genetic profile. Pharmacogenomics: how genes affect drug response. Indian Genome Project (2019) mapping Indian population genetics.</div></div>
+          <button class="btn btn-outline btn-sm mark-complete-btn" data-topic="health-innovations" style="margin-top:.75rem"><i class="fa-regular fa-circle-check"></i> Mark as Read</button>
+        </div>
+
+        <div id="digital-health" class="concept-card reveal">
+          <h3><div class="concept-icon" style="background:linear-gradient(135deg,#06b6d4,#10b981)"><i class="fa-solid fa-mobile-screen" style="color:#fff"></i></div>Digital Health India</h3>
+          <div class="info-box key">
+            <div class="info-box-title"><i class="fa-solid fa-india"></i> Ayushman Bharat Digital Mission (ABDM)</div>
+            <ul>
+              <li><strong>ABHA</strong> (Ayushman Bharat Health Account) — unique 14-digit health ID for every Indian</li>
+              <li>Health Information Exchange — share health records digitally across hospitals</li>
+              <li>eSanjeevani — India's national telemedicine platform; 10+ crore consultations</li>
+              <li>CoWIN — COVID vaccination certificate; now adapted as global model</li>
+              <li>Aarogya Setu — contact tracing app during COVID; 20 crore downloads</li>
+            </ul>
+          </div>
+          <div class="info-box note">
+            <div class="info-box-title"><i class="fa-solid fa-stethoscope"></i> Telemedicine</div>
+            <ul>
+              <li>Telemedicine Practice Guidelines 2020 — India's first formal telemedicine framework</li>
+              <li>Connects patients in remote villages to specialist doctors in cities</li>
+              <li>ISRO's satellite-based telemedicine connects remote hospitals</li>
+              <li>AI-powered diagnostics — AI reads ECGs, X-rays, retinal scans in primary health centres</li>
+            </ul>
+          </div>
+          <button class="btn btn-outline btn-sm mark-complete-btn" data-topic="health-digital" style="margin-top:.75rem"><i class="fa-regular fa-circle-check"></i> Mark as Read</button>
+        </div>
+
+        <div id="health-schemes" class="concept-card reveal">
+          <h3><div class="concept-icon" style="background:linear-gradient(135deg,#10b981,#1e3a8a)"><i class="fa-solid fa-flag" style="color:#fff"></i></div>India's Key Health Schemes</h3>
+          <div class="grid-2" style="gap:.75rem">
+            <div class="info-box success"><div class="info-box-title"><i class="fa-solid fa-shield-heart"></i> Ayushman Bharat PM-JAY</div><ul><li>₹5 lakh/family/year health insurance</li><li>50 crore beneficiaries — world's largest government health insurance</li><li>Covers 1,900+ procedures; cashless in empanelled hospitals</li></ul></div>
+            <div class="info-box key"><div class="info-box-title"><i class="fa-solid fa-syringe"></i> Universal Immunization Programme</div><ul><li>Provides 12 free vaccines to all children</li><li>Mission Indradhanush — reaches unreached children</li><li>India Polio eradicated (2014); reducing measles, DPT burden</li></ul></div>
+            <div class="info-box note"><div class="info-box-title"><i class="fa-solid fa-baby"></i> National Health Mission</div><ul><li>NHM = NRHM (rural) + NUHM (urban); improves maternal & child health</li><li>JSY — Janani Suraksha Yojana for institutional deliveries</li><li>ASHA workers — last-mile healthcare delivery</li></ul></div>
+            <div class="info-box warning"><div class="info-box-title"><i class="fa-solid fa-capsules"></i> Jan Aushadhi Scheme</div><ul><li>Generic medicines at affordable prices (50–90% cheaper)</li><li>10,000+ Jan Aushadhi Kendras across India</li><li>Promoted by Pharma PSUs — BPPI nodal agency</li></ul></div>
+          </div>
+          <button class="btn btn-outline btn-sm mark-complete-btn" data-topic="health-schemes" style="margin-top:.75rem"><i class="fa-regular fa-circle-check"></i> Mark as Read</button>
+        </div>
+
+        <div id="health-pyqs" class="concept-card reveal">
+          <h3><div class="concept-icon" style="background:linear-gradient(135deg,#7c3aed,#a855f7)"><i class="fa-solid fa-circle-question" style="color:#fff"></i></div>Previous Year Questions</h3>
+          <div class="pyq-item"><div class="year">UPSC Prelims 2022</div><p>The term 'Ayushman Bharat Digital Mission' is related to which of the following?</p><div class="ans"><strong>Answer:</strong> Creating digital health ecosystem — ABHA health ID, digitizing health records, connecting doctors and patients digitally pan-India</div></div>
+          <div class="pyq-item"><div class="year">UPSC Prelims 2021</div><p>With reference to mRNA vaccine technology, consider: 1) mRNA changes human DNA permanently. 2) It uses a weakened form of the virus. Which is/are correct?</p><div class="ans"><strong>Answer:</strong> Neither — mRNA doesn't enter cell nucleus (can't alter DNA); it doesn't use live/weakened virus at all</div></div>
+          <div class="pyq-item"><div class="year">UPSC Prelims 2020</div><p>Pradhan Mantri Jan Arogya Yojana (PM-JAY) provides insurance coverage of how much per family per year?</p><div class="ans"><strong>Answer:</strong> ₹5 lakh per family per year; world's largest government-funded health assurance scheme; ~50 crore beneficiaries</div></div>
+          <div style="text-align:right;margin-top:1.25rem"><a href="quiz.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-circle-question"></i> Practice More</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div id="search-overlay"><div class="search-box"><div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem"><i class="fa-solid fa-search" style="color:var(--text-muted)"></i><input id="search-input" type="text" placeholder="Search topics…"/><button class="btn-icon search-close"><i class="fa-solid fa-xmark"></i></button></div><div id="search-results"></div></div></div>
+<footer><div class="container"><div class="footer-bottom"><a href="index.html" class="nav-logo"><div class="nav-logo-icon"><i class="fa-solid fa-atom"></i></div><span>SciTech UPSC</span></a><div style="display:flex;gap:1rem"><a href="energy.html" class="btn btn-outline btn-sm"><i class="fa-solid fa-arrow-left"></i> Energy</a><a href="environment.html" class="btn btn-primary btn-sm">Environment <i class="fa-solid fa-arrow-right"></i></a></div></div></div></footer>
+<script src="script.js"></script>
+</body></html>

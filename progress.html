@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Progress Dashboard | SciTech UPSC</title>
+<meta name="description" content="Track your Science & Technology UPSC preparation progress — topics completed, quiz scores, bookmarks and study streaks."/>
+<link rel="stylesheet" href="style.css"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+.dashboard-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;margin-bottom:2rem}
+.dash-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;backdrop-filter:blur(12px);transition:all var(--transition)}
+.dash-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.dash-icon{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:1rem}
+.dash-num{font-size:2rem;font-weight:900;font-family:var(--font-display)}
+.dash-label{font-size:.82rem;color:var(--text-muted);margin-top:.2rem}
+.dash-change{font-size:.72rem;font-weight:600;margin-top:.4rem}
+.dash-change.up{color:var(--success)}.dash-change.down{color:var(--danger)}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.75rem;backdrop-filter:blur(12px)}
+.panel h3{margin-bottom:1.25rem;display:flex;align-items:center;gap:.6rem;font-size:1.1rem}
+.panel-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0}
+
+.topic-row{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem}
+.topic-row-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0}
+.topic-row-name{flex:1;font-size:.85rem;font-weight:600}
+.topic-row-bar{flex:2}
+.topic-row-pct{min-width:36px;font-size:.75rem;font-weight:700;text-align:right;color:var(--text-muted)}
+.topic-row.done .topic-row-name{color:var(--success)}
+.tr-bar{height:6px;background:var(--bg-alt);border-radius:50px;overflow:hidden}
+.tr-fill{height:100%;border-radius:50px;background:linear-gradient(90deg,var(--primary-light),var(--accent));transition:width 1s .2s ease}
+
+.score-item{display:flex;align-items:center;justify-content:space-between;padding:.65rem .85rem;border-radius:8px;background:var(--bg-alt);margin-bottom:.5rem;font-size:.85rem}
+.score-pct{font-weight:800;font-size:.95rem}
+.score-pct.great{color:var(--success)}.score-pct.ok{color:var(--warning)}.score-pct.low{color:var(--danger)}
+
+.bm-item{display:flex;align-items:center;justify-content:space-between;padding:.65rem .85rem;border-radius:8px;background:var(--bg-alt);margin-bottom:.5rem}
+.bm-title{font-size:.85rem;font-weight:600}
+.bm-date{font-size:.72rem;color:var(--text-muted)}
+.bm-del{background:none;border:none;cursor:pointer;color:var(--danger);font-size:.85rem;padding:.2rem .4rem;border-radius:4px}
+.bm-del:hover{background:rgba(239,68,68,.1)}
+
+.streak-heatmap{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:1rem}
+.heat-cell{aspect-ratio:1;border-radius:3px;background:var(--bg-alt);cursor:pointer;transition:transform .2s}
+.heat-cell.l1{background:rgba(124,58,237,.25)}.heat-cell.l2{background:rgba(124,58,237,.5)}.heat-cell.l3{background:rgba(124,58,237,.75)}.heat-cell.l4{background:rgba(124,58,237,1)}
+.heat-cell:hover{transform:scale(1.3)}
+
+.achievement-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.achievement{background:var(--bg-alt);border-radius:12px;padding:1rem;text-align:center;border:1.5px solid var(--border);transition:all .3s}
+.achievement.earned{border-color:var(--warning);background:rgba(245,158,11,.08)}
+.achievement-icon{font-size:1.8rem;margin-bottom:.4rem;filter:grayscale(1);transition:filter .3s}
+.achievement.earned .achievement-icon{filter:grayscale(0)}
+.achievement h5{font-size:.72rem;font-weight:700;margin-bottom:.2rem}
+.achievement p{font-size:.65rem;color:var(--text-muted)}
+
+.reset-btn{background:none;border:1.5px solid var(--danger);color:var(--danger);border-radius:8px;padding:.4rem .85rem;font-size:.78rem;cursor:pointer;font-family:inherit;transition:all .3s}
+.reset-btn:hover{background:rgba(239,68,68,.1)}
+@media(max-width:1024px){.dashboard-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:768px){.two-col{grid-template-columns:1fr}.dashboard-grid{grid-template-columns:1fr 1fr}.achievement-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:400px){.dashboard-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo"><div class="nav-logo-icon"><i class="fa-solid fa-atom"></i></div><span>Sci<span class="accent">Tech</span> UPSC</span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a><a href="basics.html">Basics</a><a href="space.html">Space</a>
+      <a href="biotech.html">Biotech</a><a href="it.html">IT & AI</a><a href="defence.html">Defence</a>
+      <a href="energy.html">Energy</a><a href="quiz.html">Quiz</a><a href="progress.html" class="active">Progress</a>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-icon search-trigger"><i class="fa-solid fa-search"></i></button>
+      <button class="btn-icon theme-toggle"><i class="fa-solid fa-moon theme-icon"></i></button>
+      <button class="btn-icon hamburger"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+  <a href="quiz.html"><i class="fa-solid fa-circle-question"></i> Quiz</a>
+  <a href="notes.html"><i class="fa-solid fa-book-open"></i> Notes</a>
+  <a href="progress.html"><i class="fa-solid fa-chart-bar"></i> Progress</a>
+</div>
+
+<section class="page-hero">
+  <div class="container page-hero-content">
+    <div class="tag"><i class="fa-solid fa-chart-bar"></i> Progress Dashboard</div>
+    <h1>Your <span class="gradient-text">Learning Journey</span></h1>
+    <p>Track your UPSC Science & Technology preparation — topics completed, quiz scores, streaks and achievements.</p>
+    <div style="display:flex;gap:.75rem;margin-top:1rem;flex-wrap:wrap">
+      <button class="btn btn-outline btn-sm reset-btn" onclick="resetProgress()"><i class="fa-solid fa-rotate-left"></i> Reset Progress</button>
+      <a href="quiz.html" class="btn btn-primary"><i class="fa-solid fa-circle-question"></i> Take a Quiz</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+
+    <!-- Summary Cards -->
+    <div class="dashboard-grid">
+      <div class="dash-card reveal">
+        <div class="dash-icon" style="background:linear-gradient(135deg,rgba(59,95,212,.15),rgba(124,58,237,.15))"><i class="fa-solid fa-check-circle" style="color:var(--accent)"></i></div>
+        <div class="dash-num gradient-text" id="dash-pct">0%</div>
+        <div class="dash-label">Overall Completion</div>
+        <div class="dash-change up" id="dash-done-count">0 of 20 topics done</div>
+      </div>
+      <div class="dash-card reveal reveal-delay-1">
+        <div class="dash-icon" style="background:linear-gradient(135deg,rgba(16,185,129,.15),rgba(6,182,212,.15))"><i class="fa-solid fa-trophy" style="color:var(--success)"></i></div>
+        <div class="dash-num gradient-text-2" id="dash-best">—</div>
+        <div class="dash-label">Best Quiz Score</div>
+        <div class="dash-change" id="dash-quizzes">0 quizzes completed</div>
+      </div>
+      <div class="dash-card reveal reveal-delay-2">
+        <div class="dash-icon" style="background:linear-gradient(135deg,rgba(245,158,11,.15),rgba(239,68,68,.15))"><i class="fa-solid fa-bookmark" style="color:var(--warning)"></i></div>
+        <div class="dash-num" style="color:var(--warning)" id="dash-bm">0</div>
+        <div class="dash-label">Bookmarks Saved</div>
+        <div class="dash-change"><a href="#bookmarks" style="color:var(--text-muted);font-size:.72rem">View all →</a></div>
+      </div>
+      <div class="dash-card reveal reveal-delay-3">
+        <div class="dash-icon" style="background:linear-gradient(135deg,rgba(6,182,212,.15),rgba(124,58,237,.15))"><i class="fa-solid fa-fire" style="color:var(--neon)"></i></div>
+        <div class="dash-num" style="color:var(--neon)" id="dash-streak">0</div>
+        <div class="dash-label">Day Streak 🔥</div>
+        <div class="dash-change up">Keep it going!</div>
+      </div>
+    </div>
+
+    <!-- Topic Progress + Quiz History -->
+    <div class="two-col">
+      <div class="panel reveal">
+        <h3><div class="panel-icon" style="background:var(--accent-glow)"><i class="fa-solid fa-list-check" style="color:var(--accent)"></i></div>Topic Completion</h3>
+        <div id="topic-progress-list"></div>
+      </div>
+      <div class="panel reveal">
+        <h3><div class="panel-icon" style="background:rgba(16,185,129,.15)"><i class="fa-solid fa-chart-line" style="color:var(--success)"></i></div>Quiz Score History</h3>
+        <div id="quiz-history-list">
+          <p style="color:var(--text-muted);font-size:.88rem;text-align:center;padding:2rem">No quizzes taken yet.<br><a href="quiz.html" class="btn btn-primary btn-sm" style="margin-top:.75rem;display:inline-flex"><i class="fa-solid fa-circle-question"></i> Start Quiz</a></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bookmarks + Streak -->
+    <div class="two-col">
+      <div class="panel reveal" id="bookmarks">
+        <h3><div class="panel-icon" style="background:rgba(245,158,11,.15)"><i class="fa-solid fa-bookmark" style="color:var(--warning)"></i></div>My Bookmarks</h3>
+        <div id="bookmarks-list">
+          <p style="color:var(--text-muted);font-size:.88rem;text-align:center;padding:2rem">No bookmarks yet.<br>Click the bookmark button on any topic page.</p>
+        </div>
+      </div>
+      <div class="panel reveal">
+        <h3><div class="panel-icon" style="background:rgba(6,182,212,.15)"><i class="fa-solid fa-calendar" style="color:var(--neon)"></i></div>Activity Heatmap</h3>
+        <p style="font-size:.82rem;color:var(--text-muted);margin-bottom:.5rem">Last 28 days — study activity</p>
+        <div class="streak-heatmap" id="heatmap"></div>
+        <div style="display:flex;align-items:center;gap:.5rem;margin-top:.75rem;font-size:.72rem;color:var(--text-muted)">
+          <span>Less</span>
+          <div style="width:12px;height:12px;border-radius:2px;background:var(--bg-alt)"></div>
+          <div style="width:12px;height:12px;border-radius:2px" class="heat-cell l1"></div>
+          <div style="width:12px;height:12px;border-radius:2px" class="heat-cell l2"></div>
+          <div style="width:12px;height:12px;border-radius:2px" class="heat-cell l3"></div>
+          <div style="width:12px;height:12px;border-radius:2px" class="heat-cell l4"></div>
+          <span>More</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Achievements -->
+    <div class="panel reveal">
+      <h3><div class="panel-icon" style="background:rgba(245,158,11,.15)"><i class="fa-solid fa-medal" style="color:var(--warning)"></i></div>Achievements</h3>
+      <div class="achievement-grid" id="achievements-grid"></div>
+    </div>
+
+    <!-- Recommended Next -->
+    <div class="panel reveal" style="margin-top:1.5rem">
+      <h3><div class="panel-icon" style="background:var(--accent-glow)"><i class="fa-solid fa-compass" style="color:var(--accent)"></i></div>Recommended Next Steps</h3>
+      <div class="grid-3" style="gap:1rem">
+        <a href="space.html" class="card" style="text-decoration:none">
+          <div class="card-icon" style="background:linear-gradient(135deg,#7c3aed,#1e3a8a)"><i class="fa-solid fa-rocket" style="color:#fff"></i></div>
+          <h4>Space Technology</h4>
+          <p style="font-size:.8rem">Chandrayaan, ISRO missions — 7 PYQs in 2023 alone</p>
+          <span class="badge badge-purple" style="margin-top:.5rem">High Priority</span>
+        </a>
+        <a href="biotech.html" class="card" style="text-decoration:none">
+          <div class="card-icon" style="background:linear-gradient(135deg,#10b981,#06b6d4)"><i class="fa-solid fa-dna" style="color:#fff"></i></div>
+          <h4>Biotechnology</h4>
+          <p style="font-size:.8rem">CRISPR, GMOs, mRNA — consistently asked every year</p>
+          <span class="badge badge-green" style="margin-top:.5rem">Very High Priority</span>
+        </a>
+        <a href="quiz.html" class="card" style="text-decoration:none">
+          <div class="card-icon" style="background:linear-gradient(135deg,#f59e0b,#ef4444)"><i class="fa-solid fa-circle-question" style="color:#fff"></i></div>
+          <h4>Practice Mixed Quiz</h4>
+          <p style="font-size:.8rem">Test your knowledge across all topics — 10 random questions</p>
+          <span class="badge badge-orange" style="margin-top:.5rem">Recommended</span>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div id="search-overlay"><div class="search-box"><div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem"><i class="fa-solid fa-search" style="color:var(--text-muted)"></i><input id="search-input" type="text" placeholder="Search topics…"/><button class="btn-icon search-close"><i class="fa-solid fa-xmark"></i></button></div><div id="search-results"></div></div></div>
+<footer><div class="container"><div class="footer-bottom"><a href="index.html" class="nav-logo"><div class="nav-logo-icon"><i class="fa-solid fa-atom"></i></div><span>SciTech UPSC</span></a><div style="display:flex;gap:1rem"><a href="notes.html" class="btn btn-outline btn-sm"><i class="fa-solid fa-arrow-left"></i> Notes</a><a href="index.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-home"></i> Home</a></div></div></div></footer>
+
+<script src="script.js"></script>
+<script>
+const TOPICS = [
+  {id:'basics-physics',name:'Physics',icon:'⚛️',page:'basics.html',color:'#3b5fd4'},
+  {id:'basics-chemistry',name:'Chemistry',icon:'🧪',page:'basics.html',color:'#10b981'},
+  {id:'basics-biology',name:'Biology',icon:'🌿',page:'basics.html',color:'#059669'},
+  {id:'basics-everyday',name:'Everyday Science',icon:'💡',page:'basics.html',color:'#f59e0b'},
+  {id:'space-isro',name:'ISRO Overview',icon:'🏛️',page:'space.html',color:'#7c3aed'},
+  {id:'space-missions',name:'ISRO Missions',icon:'🚀',page:'space.html',color:'#5b21b6'},
+  {id:'space-satellites',name:'Satellites & Orbits',icon:'🛰️',page:'space.html',color:'#06b6d4'},
+  {id:'space-launch',name:'Launch Vehicles',icon:'🔥',page:'space.html',color:'#ef4444'},
+  {id:'space-apps',name:'Space Applications',icon:'🌍',page:'space.html',color:'#1e3a8a'},
+  {id:'biotech-dna',name:'DNA & RNA',icon:'🧬',page:'biotech.html',color:'#10b981'},
+  {id:'biotech-genetic',name:'Genetic Engineering',icon:'✂️',page:'biotech.html',color:'#7c3aed'},
+  {id:'biotech-crispr',name:'CRISPR-Cas9',icon:'💉',page:'biotech.html',color:'#06b6d4'},
+  {id:'biotech-vaccines',name:'Vaccines',icon:'💊',page:'biotech.html',color:'#ef4444'},
+  {id:'biotech-gmo',name:'GMOs in India',icon:'🌾',page:'biotech.html',color:'#f59e0b'},
+  {id:'it-ai',name:'Artificial Intelligence',icon:'🤖',page:'it.html',color:'#06b6d4'},
+  {id:'it-ml',name:'Machine Learning',icon:'🧠',page:'it.html',color:'#7c3aed'},
+  {id:'it-blockchain',name:'Blockchain',icon:'⛓️',page:'it.html',color:'#f59e0b'},
+  {id:'it-cyber',name:'Cybersecurity',icon:'🛡️',page:'it.html',color:'#ef4444'},
+  {id:'it-digital-india',name:'Digital India',icon:'🇮🇳',page:'it.html',color:'#1e3a8a'},
+  {id:'def-missiles',name:'Missiles',icon:'🚀',page:'defence.html',color:'#1e3a8a'},
+  {id:'def-nuclear',name:'Nuclear Programme',icon:'⚛️',page:'defence.html',color:'#7c3aed'},
+  {id:'def-drdo',name:'DRDO',icon:'🔬',page:'defence.html',color:'#10b981'},
+  {id:'energy-renewable',name:'Renewable Energy',icon:'☀️',page:'energy.html',color:'#10b981'},
+  {id:'energy-solar',name:'Solar Technology',icon:'🌞',page:'energy.html',color:'#f59e0b'},
+  {id:'energy-nuclear',name:'Nuclear Energy',icon:'⚡',page:'energy.html',color:'#7c3aed'},
+  {id:'energy-hydrogen',name:'Hydrogen Economy',icon:'💧',page:'energy.html',color:'#06b6d4'},
+  {id:'energy-policy',name:'Energy Policies',icon:'📋',page:'energy.html',color:'#1e3a8a'},
+  {id:'robotics-overview',name:'Robotics',icon:'🤖',page:'robotics.html',color:'#f59e0b'},
+  {id:'robotics-automation',name:'Automation',icon:'⚙️',page:'robotics.html',color:'#7c3aed'},
+  {id:'future-tech',name:'Future Technologies',icon:'🔮',page:'robotics.html',color:'#06b6d4'},
+  {id:'nano-basics',name:'Nanotechnology',icon:'🔬',page:'robotics.html',color:'#8b5cf6'},
+  {id:'nano-apps',name:'Nano Applications',icon:'🏥',page:'robotics.html',color:'#10b981'},
+  {id:'health-public',name:'Public Health',icon:'🏥',page:'health.html',color:'#ef4444'},
+  {id:'health-innovations',name:'Medical Innovations',icon:'💊',page:'health.html',color:'#7c3aed'},
+  {id:'health-digital',name:'Digital Health',icon:'📱',page:'health.html',color:'#06b6d4'},
+  {id:'health-schemes',name:'Health Schemes',icon:'🛡️',page:'health.html',color:'#10b981'},
+  {id:'env-cleantech',name:'Clean Technology',icon:'♻️',page:'environment.html',color:'#10b981'},
+  {id:'env-waste',name:'Waste Management',icon:'🗑️',page:'environment.html',color:'#f59e0b'},
+  {id:'env-pollution',name:'Pollution Control',icon:'💨',page:'environment.html',color:'#7c3aed'},
+  {id:'env-policy',name:'Env. Initiatives',icon:'🌳',page:'environment.html',color:'#059669'},
+  {id:'current-initiatives',name:'Current S&T 2024-25',icon:'📰',page:'current.html',color:'#06b6d4'},
+];
+
+const ACHIEVEMENTS = [
+  {id:'first_topic',icon:'🌱',title:'First Step',desc:'Complete first topic',check:p=>Object.keys(p).length>=1},
+  {id:'five_topics',icon:'⭐',title:'Rising Star',desc:'Complete 5 topics',check:p=>Object.keys(p).length>=5},
+  {id:'ten_topics',icon:'🔥',title:'On Fire',desc:'Complete 10 topics',check:p=>Object.keys(p).length>=10},
+  {id:'all_space',icon:'🚀',title:'Space Explorer',desc:'Complete all Space topics',check:p=>['space-isro','space-missions','space-satellites','space-launch','space-apps'].every(k=>p[k])},
+  {id:'all_biotech',icon:'🧬',title:'Bio Scientist',desc:'Complete all Biotech topics',check:p=>['biotech-dna','biotech-genetic','biotech-crispr','biotech-vaccines','biotech-gmo'].every(k=>p[k])},
+  {id:'quiz_first',icon:'📝',title:'Quiz Starter',desc:'Complete first quiz',check:()=>JSON.parse(localStorage.getItem('scitech_scores')||'[]').length>=1},
+  {id:'quiz_ace',icon:'🏆',title:'Quiz Ace',desc:'Score 80%+ in any quiz',check:()=>JSON.parse(localStorage.getItem('scitech_scores')||'[]').some(s=>s.pct>=80)},
+  {id:'all_done',icon:'🎓',title:'UPSC Ready',desc:'Complete all 41 topics',check:p=>Object.keys(p).length>=41},
+];
+
+function loadDashboard(){
+  const prog = JSON.parse(localStorage.getItem('scitech_progress')||'{}');
+  const scores = JSON.parse(localStorage.getItem('scitech_scores')||'[]');
+  const bms = JSON.parse(localStorage.getItem('scitech_bookmarks')||'[]');
+  const doneCount = Object.values(prog).filter(v=>v.done).length;
+  const totalTopics = TOPICS.length;
+  const pct = Math.round((doneCount/totalTopics)*100);
+
+  // Summary cards
+  document.getElementById('dash-pct').textContent = pct+'%';
+  document.getElementById('dash-done-count').textContent = `${doneCount} of ${totalTopics} topics done`;
+  document.getElementById('dash-bm').textContent = bms.length;
+  const streak = getStreak(prog,scores);
+  document.getElementById('dash-streak').textContent = streak;
+  if(scores.length){
+    document.getElementById('dash-best').textContent = Math.max(...scores.map(s=>s.pct))+'%';
+    document.getElementById('dash-quizzes').textContent = scores.length+' quiz'+(scores.length>1?'zes':'')+' done';
+    document.getElementById('dash-quizzes').className = 'dash-change up';
+  }
+
+  // Topic Progress List
+  const tpList = document.getElementById('topic-progress-list');
+  tpList.innerHTML = TOPICS.map(t=>({...t, done:!!prog[t.id]?.done}))
+    .slice(0,15).map(t=>`
+    <div class="topic-row ${t.done?'done':''}">
+      <div class="topic-row-icon" style="background:${t.color}20"><span>${t.icon}</span></div>
+      <div class="topic-row-name">${t.name}</div>
+      <div class="topic-row-bar"><div class="tr-bar"><div class="tr-fill" style="width:${t.done?100:0}%"></div></div></div>
+      <div class="topic-row-pct">${t.done?'✅':'0%'}</div>
+    </div>`).join('');
+  if(doneCount<TOPICS.length){
+    tpList.innerHTML += `<a href="${TOPICS.find(t=>!prog[t.id]?.done)?.page||'basics.html'}" class="btn btn-outline btn-sm" style="margin-top:.75rem;width:100%;justify-content:center">Continue Studying →</a>`;
+  }
+
+  // Quiz History
+  const qhList = document.getElementById('quiz-history-list');
+  if(scores.length){
+    qhList.innerHTML = [...scores].reverse().slice(0,8).map(s=>{
+      const d = new Date(s.date);
+      const label = `${d.getDate()}/${d.getMonth()+1}`;
+      const cls = s.pct>=80?'great':s.pct>=60?'ok':'low';
+      return `<div class="score-item">
+        <div><span style="font-size:.8rem;font-weight:600">${(s.cat||'mixed').toUpperCase()}</span> <span style="color:var(--text-muted);font-size:.72rem">· ${label}</span></div>
+        <div><span style="color:var(--text-muted);font-size:.78rem">${s.score}/${s.total} · </span><span class="score-pct ${cls}">${s.pct}%</span></div>
+      </div>`;
+    }).join('');
+  }
+
+  // Bookmarks
+  const bmList = document.getElementById('bookmarks-list');
+  if(bms.length){
+    bmList.innerHTML = bms.slice(-8).reverse().map(b=>`
+      <div class="bm-item">
+        <div><div class="bm-title"><a href="${b.url}" style="color:var(--text)">${b.title}</a></div>
+        <div class="bm-date">${new Date(b.date).toLocaleDateString()}</div></div>
+        <button class="bm-del" onclick="removeBm('${b.id}',this.closest('.bm-item'))"><i class="fa-solid fa-trash"></i></button>
+      </div>`).join('')+
+      `<a href="notes.html" class="btn btn-outline btn-sm" style="margin-top:.75rem;width:100%;justify-content:center"><i class="fa-solid fa-book-open"></i> View All Notes</a>`;
+  }
+
+  // Heatmap
+  renderHeatmap(prog,scores);
+
+  // Achievements
+  renderAchievements(prog);
+}
+
+function removeBm(id, el){
+  let bms = JSON.parse(localStorage.getItem('scitech_bookmarks')||'[]');
+  bms = bms.filter(b=>b.id!==id);
+  localStorage.setItem('scitech_bookmarks',JSON.stringify(bms));
+  el.remove();
+  document.getElementById('dash-bm').textContent = bms.length;
+  showToast('Bookmark removed','warning');
+}
+
+function getStreak(prog,scores){
+  const today = new Date(); today.setHours(0,0,0,0);
+  let streak=0, d=new Date(today);
+  while(true){
+    const ts = d.getTime();
+    const nextDay = ts + 86400000;
+    const hasActivity = Object.values(prog).some(p=>p.date>=ts && p.date<nextDay) ||
+      scores.some(s=>s.date>=ts && s.date<nextDay);
+    if(hasActivity){ streak++; d.setDate(d.getDate()-1); } else break;
+  }
+  return streak;
+}
+
+function renderHeatmap(prog,scores){
+  const hm = document.getElementById('heatmap');
+  const allDates = {};
+  Object.values(prog).forEach(p=>{ const d=new Date(p.date||0); d.setHours(0,0,0,0); allDates[d.getTime()]=(allDates[d.getTime()]||0)+1; });
+  scores.forEach(s=>{ const d=new Date(s.date||0); d.setHours(0,0,0,0); allDates[d.getTime()]=(allDates[d.getTime()]||0)+2; });
+  let html='';
+  for(let i=27;i>=0;i--){
+    const d=new Date(); d.setDate(d.getDate()-i); d.setHours(0,0,0,0);
+    const count=allDates[d.getTime()]||0;
+    const lvl=count>=6?'l4':count>=4?'l3':count>=2?'l2':count>=1?'l1':'';
+    html+=`<div class="heat-cell ${lvl}" title="${d.toDateString()}: ${count} activities"></div>`;
+  }
+  hm.innerHTML=html;
+}
+
+function renderAchievements(prog){
+  const ag = document.getElementById('achievements-grid');
+  ag.innerHTML = ACHIEVEMENTS.map(a=>{
+    const earned = a.check(prog);
+    return `<div class="achievement ${earned?'earned':''}">
+      <div class="achievement-icon">${a.icon}</div>
+      <h5>${a.title}</h5>
+      <p>${a.desc}</p>
+      ${earned?'<span class="badge badge-orange" style="margin-top:.3rem">Earned!</span>':''}
+    </div>`;
+  }).join('');
+}
+
+function resetProgress(){
+  if(!confirm('Reset ALL progress? This cannot be undone.')) return;
+  ['scitech_progress','scitech_scores','scitech_bookmarks'].forEach(k=>localStorage.removeItem(k));
+  showToast('Progress reset!','warning');
+  setTimeout(()=>location.reload(), 800);
+}
+
+document.addEventListener('DOMContentLoaded', loadDashboard);
+</script>
+</body></html>

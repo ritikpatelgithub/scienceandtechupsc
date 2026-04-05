@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Current Science & Technology | SciTech UPSC</title>
+<meta name="description" content="Latest Science & Technology news and government initiatives for UPSC — AI policy, space missions, defence innovations, digital India updates."/>
+<link rel="stylesheet" href="style.css"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+.content-layout{display:grid;grid-template-columns:280px 1fr;gap:2rem;align-items:start}
+.sidebar{position:sticky;top:90px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;backdrop-filter:blur(12px)}
+.sidebar-title{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin-bottom:1rem}
+.sidebar-link{display:flex;align-items:center;gap:.6rem;padding:.55rem .75rem;border-radius:8px;font-size:.85rem;font-weight:500;color:var(--text-muted);transition:all var(--transition);cursor:pointer;text-decoration:none}
+.sidebar-link:hover,.sidebar-link.active{background:var(--accent-glow);color:var(--accent)}
+.sidebar-link i{width:16px;text-align:center;font-size:.8rem}
+.filter-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2rem}
+.filter-tab{padding:.4rem 1rem;border-radius:50px;border:1.5px solid var(--border);background:var(--surface);font-size:.82rem;font-weight:600;color:var(--text-muted);cursor:pointer;transition:all var(--transition)}
+.filter-tab:hover,.filter-tab.active{background:linear-gradient(135deg,var(--primary-light),var(--accent));color:#fff;border-color:transparent;box-shadow:0 4px 15px var(--accent-glow)}
+.news-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin-bottom:1.25rem;backdrop-filter:blur(12px);transition:all var(--transition);display:none}
+.news-card.show{display:block}
+.news-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:var(--border-strong)}
+.news-header{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:.75rem;flex-wrap:wrap}
+.news-meta{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.news-cat{padding:.2rem .7rem;border-radius:50px;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.news-date{font-size:.72rem;color:var(--text-light)}
+.news-title{font-size:1rem;font-weight:700;margin-bottom:.6rem;line-height:1.4}
+.news-body{font-size:.87rem;color:var(--text-muted);line-height:1.7;margin-bottom:.85rem}
+.news-upsc{background:var(--accent-glow);border-radius:8px;padding:.6rem 1rem;font-size:.8rem;font-weight:600;color:var(--accent-light);border-left:3px solid var(--accent)}
+.initiative-section{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;margin-bottom:1.25rem;backdrop-filter:blur(12px)}
+.initiative-section h3{margin-bottom:1.25rem;display:flex;align-items:center;gap:.75rem}
+.concept-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.initiative-item{background:var(--bg-alt);border-radius:var(--radius-sm);padding:1rem 1.25rem;border-left:3px solid var(--neon);margin-bottom:.75rem}
+.initiative-name{font-weight:700;font-size:.9rem;margin-bottom:.25rem}
+.initiative-body{font-size:.82rem;color:var(--text-muted)}
+@media(max-width:900px){.content-layout{grid-template-columns:1fr}.sidebar{position:static}}
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo"><div class="nav-logo-icon"><i class="fa-solid fa-atom"></i></div><span>Sci<span class="accent">Tech</span> UPSC</span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a><a href="basics.html">Basics</a><a href="space.html">Space</a>
+      <a href="biotech.html">Biotech</a><a href="it.html">IT & AI</a><a href="defence.html">Defence</a>
+      <a href="energy.html">Energy</a><a href="quiz.html">Quiz</a><a href="progress.html">Progress</a>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-icon search-trigger"><i class="fa-solid fa-search"></i></button>
+      <button class="btn-icon theme-toggle"><i class="fa-solid fa-moon theme-icon"></i></button>
+      <button class="btn-icon hamburger"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+  <a href="basics.html"><i class="fa-solid fa-flask"></i> Basics</a>
+  <a href="space.html"><i class="fa-solid fa-rocket"></i> Space</a>
+  <a href="biotech.html"><i class="fa-solid fa-dna"></i> Biotech</a>
+  <a href="it.html"><i class="fa-solid fa-microchip"></i> IT & AI</a>
+  <a href="defence.html"><i class="fa-solid fa-shield-halved"></i> Defence</a>
+  <a href="energy.html"><i class="fa-solid fa-bolt"></i> Energy</a>
+  <a href="quiz.html"><i class="fa-solid fa-circle-question"></i> Quiz</a>
+  <a href="progress.html"><i class="fa-solid fa-chart-bar"></i> Progress</a>
+</div>
+
+<section class="page-hero">
+  <div class="container page-hero-content">
+    <div class="tag"><i class="fa-solid fa-newspaper"></i> Current S&T</div>
+    <h1>Latest Science & <span class="gradient-text">Technology Updates</span></h1>
+    <p>Stay ahead with the most relevant S&T developments, government initiatives and innovations relevant to UPSC 2025–26.</p>
+    <div class="page-hero-actions">
+      <a href="#news" class="btn btn-primary"><i class="fa-solid fa-newspaper"></i> Read Updates</a>
+      <button class="btn btn-outline" data-bm="current-page" data-bm-title="Current S&T" data-bm-url="current.html"><i class="fa-regular fa-bookmark"></i> Bookmark</button>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="content-layout">
+      <aside class="sidebar">
+        <div class="sidebar-title">Categories</div>
+        <a class="sidebar-link active" href="#" onclick="filterNews('all');return false"><i class="fa-solid fa-globe"></i> All Updates</a>
+        <a class="sidebar-link" href="#" onclick="filterNews('space');return false"><i class="fa-solid fa-rocket"></i> Space</a>
+        <a class="sidebar-link" href="#" onclick="filterNews('ai');return false"><i class="fa-solid fa-robot"></i> AI & IT</a>
+        <a class="sidebar-link" href="#" onclick="filterNews('defence');return false"><i class="fa-solid fa-shield-halved"></i> Defence</a>
+        <a class="sidebar-link" href="#" onclick="filterNews('energy');return false"><i class="fa-solid fa-bolt"></i> Energy</a>
+        <a class="sidebar-link" href="#" onclick="filterNews('health');return false"><i class="fa-solid fa-heart-pulse"></i> Health</a>
+        <a class="sidebar-link" href="#" onclick="filterNews('policy');return false"><i class="fa-solid fa-flag"></i> Policy</a>
+        <div style="margin-top:1.5rem;border-top:1px solid var(--border);padding-top:1.25rem">
+          <div class="info-box note" style="margin:0">
+            <div class="info-box-title"><i class="fa-solid fa-lightbulb"></i> Tip</div>
+            <p style="font-size:.78rem">For UPSC, focus on government schemes, India-linked S&T missions and international collaborations.</p>
+          </div>
+        </div>
+      </aside>
+
+      <div>
+        <div id="news">
+          <div class="filter-tabs">
+            <button class="filter-tab active" onclick="filterNews('all',this)">All</button>
+            <button class="filter-tab" onclick="filterNews('space',this)">🚀 Space</button>
+            <button class="filter-tab" onclick="filterNews('ai',this)">🤖 AI & IT</button>
+            <button class="filter-tab" onclick="filterNews('defence',this)">🛡️ Defence</button>
+            <button class="filter-tab" onclick="filterNews('energy',this)">⚡ Energy</button>
+            <button class="filter-tab" onclick="filterNews('health',this)">🏥 Health</button>
+            <button class="filter-tab" onclick="filterNews('policy',this)">📋 Policy</button>
+          </div>
+
+          <!-- SPACE -->
+          <div class="news-card show" data-cat="space">
+            <div class="news-header">
+              <div class="news-meta">
+                <span class="news-cat" style="background:rgba(124,58,237,0.15);color:var(--accent-light)">🚀 Space</span>
+                <span class="news-date">2024–25</span>
+              </div>
+              <span class="badge badge-green">High Priority</span>
+            </div>
+            <div class="news-title">Gaganyaan Mission — India's First Human Spaceflight</div>
+            <div class="news-body">India's Gaganyaan mission is undergoing final preparations. The mission will send 3 Indian astronauts (Vyomanauts) — Prashanth Balakrishnan, Ajit Krishnan, Angad Pratap, Shubhanshu Shukla — to LEO (400km) for 3 days aboard LVM3 rocket. Four crewed test flights including Crew Escape System (CES) and uncrewed G1 completed. Human rating of LVM3 ongoing. Mission outcome expected 2025–26.</div>
+            <div class="news-upsc">📌 UPSC Angle: India's first human spaceflight; 4th nation after USA, Russia, China; Vyomanauts trained at Star City, Russia</div>
+          </div>
+
+          <div class="news-card show" data-cat="space">
+            <div class="news-header">
+              <div class="news-meta">
+                <span class="news-cat" style="background:rgba(124,58,237,0.15);color:var(--accent-light)">🚀 Space</span>
+                <span class="news-date">2024</span>
+              </div>
+            </div>
+            <div class="news-title">ISRO's SPADEX Mission — Space Docking Experiment</div>
+            <div class="news-body">SPADEX (Space Docking Experiment) — India became 4th nation to demonstrate space docking technology (after USA, Russia, China). Two small spacecraft launched on PSLV-C60, docked autonomously in orbit. Critical capability for future space station, lunar sample return missions and deep space exploration. Achieved December 2024.</div>
+            <div class="news-upsc">📌 UPSC Angle: India 4th nation with docking tech; essential for Indian Space Station (BAS — Bharatiya Antariksha Station) by 2035</div>
+          </div>
+
+          <div class="news-card show" data-cat="space">
+            <div class="news-header">
+              <div class="news-meta">
+                <span class="news-cat" style="background:rgba(124,58,237,0.15);color:var(--accent-light)">🚀 Space</span>
+                <span class="news-date">2025</span>
+              </div>
+            </div>
+            <div class="news-title">Venus Mission — Shukrayaan-1</div>
+            <div class="news-body">ISRO's upcoming Venus orbiter mission. Will study Venusian atmosphere, surface and sub-surface features. Scientific payload includes a Synthetic Aperture Radar (SAR) to map surface through thick clouds. Launch planned 2028. India will be among few nations to have studied all inner planets (Moon, Mars, Sun, Venus).</div>
+            <div class="news-upsc">📌 UPSC Angle: India's planetary science expansion; complements Chandrayaan & Mangalyaan credentials</div>
+          </div>
+
+          <!-- AI & IT -->
+          <div class="news-card show" data-cat="ai">
+            <div class="news-header">
+              <div class="news-meta">
+                <span class="news-cat" style="background:rgba(6,182,212,0.15);color:var(--neon)">🤖 AI & IT</span>
+                <span class="news-date">2024</span>
+              </div>
+              <span class="badge badge-purple">Budget 2024</span>
+            </div>
+            <div class="news-title">IndiaAI Mission — ₹10,372 Crore AI Infrastructure</div>
+            <div class="news-body">India's Mission launched with ₹10,372 crore outlay. Seven pillars: AI Compute Capacity (10,000+ GPU cloud), Foundation Models, Datasets Platform, Application Development, Safe & Trusted AI, Startup Financing, Skill Development. AI Computing facility will democratize AI access for researchers, startups and government agencies at subsidized rates.</div>
+            <div class="news-upsc">📌 UPSC Angle: India's largest AI investment; bridges AI infrastructure gap with USA, China; part of Digital India vision</div>
+          </div>
+
+          <div class="news-card show" data-cat="ai">
+            <div class="news-header">
+              <div class="news-meta">
+                <span class="news-cat" style="background:rgba(6,182,212,0.15);color:var(--neon)">🤖 AI & IT</span>
+                <span class="news-date">2023</span>
+              </div>
+            </div>
+            <div class="news-title">Digital Personal Data Protection Act 2023</div>
+            <div class="news-body">India's first comprehensive data privacy law. Key provisions: Consent-based data processing; Data Principals (users) rights to access, correct, erase data; Data Fiduciaries must notify breaches; Data Protection Board for adjudication; Cross-border data flows — government can notify trusted countries. Significant data localisation provisions for sensitive data.</div>
+            <div class="news-upsc">📌 UPSC Angle: India's GDPR equivalent; balances data economy growth with citizen privacy; powers for Data Protection Board</div>
+          </div>
+
+          <div class="news-card show" data-cat="ai">
+            <div class="news-header">
+              <div class="news-meta">
+                <span class="news-cat" style="background:rgba(6,182,212,0.15);color:var(--neon)">🤖 AI & IT</span>
+                <span class="news-date">2024</span>
+              </div>
+            </div>
+            <div class="news-title">Semiconductor Mission — India's Chip Industry Push</div>
+            <div class="news-body">India Semiconductor Mission (ISM) — ₹76,000 crore for chip manufacturing. Tata Electronics (with PSMC) — India's first commercial semiconductor fab in Dholera, Gujarat. Micron Technology — OSAT facility in Sanand. CG Power, Kaynes Semicon, Tata OSAT in Jagatsinghpur. India aims to enter global semiconductor supply chain by 2026.</div>
+            <div class="news-upsc">📌 UPSC Angle: Strategic tech independence; supply chain resilience; fits Make in India & Aatmanirbhar Bharat goals</div>
+          </div>
+
+          <!-- DEFENCE -->
+          <div class="news-card show" data-cat="defence">
+            <div class="news-header">
+              <div class="news-meta">
+                <span class="news-cat" style="background:rgba(239,68,68,0.15);color:var(--danger)">🛡️ Defence</span>
+                <span class="news-date">2024</span>
+              </div>
+            </div>
+            <div class="news-title">Agni-5 MIRV Test — Mission Divyastra</div>
+            <div class="news-body">India successfully tested Agni-5 with Multiple Independently-targetable Re-entry Vehicles (MIRV) technology in March 2024. India joined exclusive club of USA, Russia, UK, France, China with MIRV capability. MIRV allows single missile to carry multiple nuclear warheads targeting different locations simultaneously. Named "Mission Divyastra" by PM Modi.</div>
+            <div class="news-upsc">📌 UPSC Angle: India 6th nation with MIRV; strengthens nuclear deterrence; ballistic missile defence implications</div>
+          </div>
+
+          <div class="news-card show" data-cat="defence">
+            <div class="news-header">
+              <div class="news-meta">
+                <span class="news-cat" style="background:rgba(239,68,68,0.15);color:var(--danger)">🛡️ Defence</span>
+                <span class="news-date">2024</span>
+              </div>
+            </div>
+            <div class="news-title">DRDO's QRSAM & Air Defence Milestones</div>
+            <div class="news-body">Quick Reaction Surface-to-Air Missile (QRSAM) inducted into Indian Army after successful trials. India also progressing on AD-1 & AD-2 advanced air defence systems (Phase-1 ballistic missile interceptor). Laser-Directed Energy Weapon (DEW) tested by DRDO — capable of destroying drones and missiles using high-energy laser beam.</div>
+            <div class="news-upsc">📌 UPSC Angle: Self-reliance in defence (Aatmanirbhar); air defence layered architecture; drone warfare era response</div>
+          </div>
+
+          <!-- ENERGY -->
+          <div class="news-card show" data-cat="energy">
+            <div class="news-header">
+              <div class="news-meta">
+                <span class="news-cat" style="background:rgba(245,158,11,0.15);color:var(--warning)">⚡ Energy</span>
+                <span class="news-date">2024</span>
+              </div>
+              <span class="badge badge-green">Major Scheme</span>
+            </div>
+            <div class="news-title">PM Surya Ghar — 1 Crore Free Rooftop Solar</div>
+            <div class="news-body">PM Surya Ghar: Muft Bijli Yojana (2024) — scheme to provide free electricity to 1 crore households through rooftop solar. Subsidy: Up to ₹78,000 per household for 3kW systems. Household gets 300 units free per month. Surplus electricity sold back to grid. ₹75,021 crore total budgetary support. Implementation through discoms and solar companies.</div>
+            <div class="news-upsc">📌 UPSC Angle: Prosumer model (producer+consumer); grid-interactive solar; energy poverty alleviation; Clean Energy target</div>
+          </div>
+
+          <div class="news-card show" data-cat="energy">
+            <div class="news-header">
+              <div class="news-meta">
+                <span class="news-cat" style="background:rgba(245,158,11,0.15);color:var(--warning)">⚡ Energy</span>
+                <span class="news-date">2024</span>
+              </div>
+            </div>
+            <div class="news-title">National Green Hydrogen Mission — Progress Update</div>
+            <div class="news-body">India allocated ₹19,744 crore for green hydrogen. SIGHT (Strategic Interventions for Green Hydrogen Transition) programme underway. First tranche: 4.5 lakh MT green hydrogen production capacity being created. India-Germany Green Hydrogen Partnership. Cost target: $1/kg by 2030 (currently $5–6/kg). Reliance, NTPC, Adani among major players.</div>
+            <div class="news-upsc">📌 UPSC Angle: India aiming to be global green H₂ hub; export potential to Europe; decarbonizing steel, fertilizer sectors</div>
+          </div>
+
+          <!-- HEALTH -->
+          <div class="news-card show" data-cat="health">
+            <div class="news-header">
+              <div class="news-meta">
+                <span class="news-cat" style="background:rgba(16,185,129,0.15);color:var(--success)">🏥 Health</span>
+                <span class="news-date">2024</span>
+              </div>
+            </div>
+            <div class="news-title">World's First CRISPR Therapy — Casgevy Approved</div>
+            <div class="news-body">UK/USA approved Casgevy (exa-cel) — world's first CRISPR-based gene therapy for Sickle Cell Disease and Transfusion-Dependent Beta-Thalassemia. Developed by Vertex Pharmaceuticals & CRISPR Therapeutics. One-time treatment with potentially curative outcomes. Relevance for India: Both diseases highly prevalent in tribal populations. India's DBT/ICMR studying adaptations.</div>
+            <div class="news-upsc">📌 UPSC Angle: CRISPR now clinical reality; India's Sickle Cell Anaemia mission context (Scheduled Tribes); ethical oversight needed</div>
+          </div>
+
+          <div class="news-card show" data-cat="health">
+            <div class="news-header">
+              <div class="news-meta">
+                <span class="news-cat" style="background:rgba(16,185,129,0.15);color:var(--success)">🏥 Health</span>
+                <span class="news-date">2023–24</span>
+              </div>
+            </div>
+            <div class="news-title">Ayushman Bharat expansion — Senior Citizens 70+</div>
+            <div class="news-body">PM-JAY expanded to cover ALL citizens aged 70 and above (irrespective of income) from 2024. Additional ₹5 lakh health cover. Previously scheme covered only bottom 50% economically. ~6 crore senior citizens newly covered. Signals shift towards universal health coverage (UHC) — India's SDG-3 commitment. Centrally funded scheme.</div>
+            <div class="news-upsc">📌 UPSC Angle: Universal Health Coverage push; demographic dividend ageing challenge; Ayushman Vaya Vandana card for 70+</div>
+          </div>
+
+          <!-- POLICY -->
+          <div class="news-card show" data-cat="policy">
+            <div class="news-header">
+              <div class="news-meta">
+                <span class="news-cat" style="background:rgba(59,95,212,0.15);color:var(--primary-light)">📋 Policy</span>
+                <span class="news-date">2023</span>
+              </div>
+            </div>
+            <div class="news-title">National Quantum Mission — ₹6,003 Crore</div>
+            <div class="news-body">India's National Quantum Mission (NQM) launched April 2023 with ₹6,003 crore for 8 years. Goals: Develop 50–1,000 qubit quantum computers; quantum communication satellite; quantum cryptography networks; quantum sensing for navigation/medical imaging; 4 Thematic Hubs at IITs/IISc. India joins USA, China, EU in quantum race.</div>
+            <div class="news-upsc">📌 UPSC Angle: Strategic technology; quantum encryption unbreakable (national security); quantum sensing for GPS-free navigation</div>
+          </div>
+
+          <div class="news-card show" data-cat="policy">
+            <div class="news-header">
+              <div class="news-meta">
+                <span class="news-cat" style="background:rgba(59,95,212,0.15);color:var(--primary-light)">📋 Policy</span>
+                <span class="news-date">2023</span>
+              </div>
+            </div>
+            <div class="news-title">IN-SPACe — Privatizing India's Space Sector</div>
+            <div class="news-body">Indian National Space Promotion and Authorisation Centre (IN-SPACe) — regulatory body enabling private sector in space. 2024: New Space Policy allows private companies to build launch vehicles, satellites, operate ground stations. Agnikul Cosmos — first private Indian rocket (SoRTeD); Skyroot Aerospace (Vikram-S). India's commercial space market target: $44 billion by 2033.</div>
+            <div class="news-upsc">📌 UPSC Angle: Space sector reform; private investment; Agnikul, Skyroot successes; India to be global space launch provider</div>
+          </div>
+
+        </div><!-- end news -->
+
+        <!-- Government Initiatives Matrix -->
+        <div class="initiative-section reveal">
+          <h3><div class="concept-icon" style="background:linear-gradient(135deg,#10b981,#1e3a8a)"><i class="fa-solid fa-flag" style="color:#fff"></i></div>Key Government S&T Initiatives — Quick Revision</h3>
+          <div style="overflow-x:auto">
+            <table style="width:100%;border-collapse:collapse;font-size:.83rem">
+              <thead><tr style="background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff">
+                <th style="padding:.7rem .9rem;text-align:left;border-radius:8px 0 0 0">Initiative</th>
+                <th style="padding:.7rem .9rem;text-align:left">Ministry</th>
+                <th style="padding:.7rem .9rem;text-align:left">Key Target / Focus</th>
+                <th style="padding:.7rem .9rem;text-align:left;border-radius:0 8px 0 0">Budget</th>
+              </tr></thead>
+              <tbody>
+                <tr style="border-bottom:1px solid var(--border)"><td style="padding:.65rem .9rem;font-weight:600">IndiaAI Mission</td><td style="padding:.65rem .9rem;color:var(--text-muted)">MeitY</td><td style="padding:.65rem .9rem;color:var(--text-muted)">10,000+ GPU compute; AI startups & models</td><td style="padding:.65rem .9rem;color:var(--text-muted)">₹10,372 Cr</td></tr>
+                <tr style="border-bottom:1px solid var(--border);background:var(--bg-alt)"><td style="padding:.65rem .9rem;font-weight:600">National Quantum Mission</td><td style="padding:.65rem .9rem;color:var(--text-muted)">DST</td><td style="padding:.65rem .9rem;color:var(--text-muted)">1,000 qubit computers; quantum comms by 2031</td><td style="padding:.65rem .9rem;color:var(--text-muted)">₹6,003 Cr</td></tr>
+                <tr style="border-bottom:1px solid var(--border)"><td style="padding:.65rem .9rem;font-weight:600">Green Hydrogen Mission</td><td style="padding:.65rem .9rem;color:var(--text-muted)">MNRE</td><td style="padding:.65rem .9rem;color:var(--text-muted)">5 MMT green H₂ by 2030; export potential</td><td style="padding:.65rem .9rem;color:var(--text-muted)">₹19,744 Cr</td></tr>
+                <tr style="border-bottom:1px solid var(--border);background:var(--bg-alt)"><td style="padding:.65rem .9rem;font-weight:600">Semiconductor Mission</td><td style="padding:.65rem .9rem;color:var(--text-muted)">MeitY</td><td style="padding:.65rem .9rem;color:var(--text-muted)">Domestic chip manufacturing; Tata, Micron fabs</td><td style="padding:.65rem .9rem;color:var(--text-muted)">₹76,000 Cr</td></tr>
+                <tr style="border-bottom:1px solid var(--border)"><td style="padding:.65rem .9rem;font-weight:600">PM Surya Ghar</td><td style="padding:.65rem .9rem;color:var(--text-muted)">MNRE</td><td style="padding:.65rem .9rem;color:var(--text-muted)">1 crore rooftop solar; 300 units free/month</td><td style="padding:.65rem .9rem;color:var(--text-muted)">₹75,021 Cr</td></tr>
+                <tr style="border-bottom:1px solid var(--border);background:var(--bg-alt)"><td style="padding:.65rem .9rem;font-weight:600">Gaganyaan</td><td style="padding:.65rem .9rem;color:var(--text-muted)">ISRO/DoS</td><td style="padding:.65rem .9rem;color:var(--text-muted)">India's 1st human spaceflight; 3 Vyomanauts</td><td style="padding:.65rem .9rem;color:var(--text-muted)">₹9,023 Cr</td></tr>
+                <tr><td style="padding:.65rem .9rem;font-weight:600">FAME-II (EVs)</td><td style="padding:.65rem .9rem;color:var(--text-muted)">MHI</td><td style="padding:.65rem .9rem;color:var(--text-muted)">EV adoption incentives; charging infrastructure</td><td style="padding:.65rem .9rem;color:var(--text-muted)">₹10,000 Cr</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <button class="btn btn-outline btn-sm mark-complete-btn" data-topic="current-initiatives" style="margin-top:1rem"><i class="fa-regular fa-circle-check"></i> Mark as Read</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="search-overlay"><div class="search-box"><div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem"><i class="fa-solid fa-search" style="color:var(--text-muted)"></i><input id="search-input" type="text" placeholder="Search topics…"/><button class="btn-icon search-close"><i class="fa-solid fa-xmark"></i></button></div><div id="search-results"></div></div></div>
+<footer><div class="container"><div class="footer-bottom"><a href="index.html" class="nav-logo"><div class="nav-logo-icon"><i class="fa-solid fa-atom"></i></div><span>SciTech UPSC</span></a><div style="display:flex;gap:1rem"><a href="environment.html" class="btn btn-outline btn-sm"><i class="fa-solid fa-arrow-left"></i> Environment</a><a href="quiz.html" class="btn btn-primary btn-sm">Take Quiz <i class="fa-solid fa-arrow-right"></i></a></div></div></div></footer>
+<script src="script.js"></script>
+<script>
+function filterNews(cat, el) {
+  document.querySelectorAll('.news-card').forEach(card => {
+    card.classList.toggle('show', cat === 'all' || card.dataset.cat === cat);
+  });
+  document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.sidebar-link').forEach(t => t.classList.remove('active'));
+  if (el) el.classList.add('active');
+}
+document.addEventListener('DOMContentLoaded', () => filterNews('all'));
+</script>
+</body></html>

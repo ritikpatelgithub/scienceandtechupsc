@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Robotics & Nanotechnology | SciTech UPSC</title>
+<meta name="description" content="Robotics, Automation and Nanotechnology for UPSC — industrial robots, nanomaterials, medical applications and key facts."/>
+<link rel="stylesheet" href="style.css"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+.content-layout{display:grid;grid-template-columns:260px 1fr;gap:2rem;align-items:start}
+.sidebar{position:sticky;top:90px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;backdrop-filter:blur(12px)}
+.sidebar-title{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin-bottom:1rem}
+.sidebar-link{display:flex;align-items:center;gap:.6rem;padding:.55rem .75rem;border-radius:8px;font-size:.85rem;font-weight:500;color:var(--text-muted);transition:all var(--transition);cursor:pointer;text-decoration:none}
+.sidebar-link:hover,.sidebar-link.active{background:var(--accent-glow);color:var(--accent)}
+.sidebar-link i{width:16px;text-align:center;font-size:.8rem}
+.concept-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;margin-bottom:2rem;backdrop-filter:blur(12px)}
+.concept-card h3{margin-bottom:1.25rem;display:flex;align-items:center;gap:.75rem}
+.concept-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.robot-type-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin:1.25rem 0}
+.robot-box{background:var(--bg-alt);border-radius:var(--radius-sm);padding:1.25rem;border:1px solid var(--border);transition:all var(--transition)}
+.robot-box:hover{border-color:var(--accent);transform:translateY(-2px)}
+.robot-icon{font-size:1.8rem;margin-bottom:.5rem}
+.robot-box h5{font-size:.9rem;margin-bottom:.3rem}
+.robot-box p{font-size:.8rem;color:var(--text-muted)}
+.nano-scale{display:flex;align-items:flex-end;gap:.5rem;margin:1.25rem 0;overflow-x:auto;padding:.5rem 0}
+.nano-item{display:flex;flex-direction:column;align-items:center;gap:.4rem;flex-shrink:0}
+.nano-bar{width:40px;border-radius:4px 4px 0 0;background:linear-gradient(to top,var(--primary-light),var(--accent))}
+.nano-label{font-size:.65rem;color:var(--text-muted);text-align:center;max-width:50px}
+.nano-val{font-size:.68rem;font-weight:700;color:var(--accent-light)}
+.pyq-item{background:var(--bg-alt);border-radius:var(--radius-sm);padding:1.1rem 1.25rem;border-left:3px solid var(--accent);margin-bottom:.75rem}
+.pyq-item .year{font-size:.72rem;font-weight:700;color:var(--accent-light);text-transform:uppercase;margin-bottom:.4rem}
+.pyq-item p{font-size:.88rem;margin-bottom:.4rem;color:var(--text)}
+.pyq-item .ans{font-size:.82rem;color:var(--text-muted)}
+@media(max-width:900px){.content-layout{grid-template-columns:1fr}.sidebar{position:static}}
+@media(max-width:600px){.robot-type-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo"><div class="nav-logo-icon"><i class="fa-solid fa-atom"></i></div><span>Sci<span class="accent">Tech</span> UPSC</span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a><a href="basics.html">Basics</a><a href="space.html">Space</a>
+      <a href="biotech.html">Biotech</a><a href="it.html">IT & AI</a><a href="defence.html">Defence</a>
+      <a href="energy.html">Energy</a><a href="quiz.html">Quiz</a><a href="progress.html">Progress</a>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-icon search-trigger"><i class="fa-solid fa-search"></i></button>
+      <button class="btn-icon theme-toggle"><i class="fa-solid fa-moon theme-icon"></i></button>
+      <button class="btn-icon hamburger"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+  <a href="basics.html"><i class="fa-solid fa-flask"></i> Basics</a>
+  <a href="space.html"><i class="fa-solid fa-rocket"></i> Space</a>
+  <a href="biotech.html"><i class="fa-solid fa-dna"></i> Biotech</a>
+  <a href="it.html"><i class="fa-solid fa-microchip"></i> IT & AI</a>
+  <a href="defence.html"><i class="fa-solid fa-shield-halved"></i> Defence</a>
+  <a href="energy.html"><i class="fa-solid fa-bolt"></i> Energy</a>
+  <a href="quiz.html"><i class="fa-solid fa-circle-question"></i> Quiz</a>
+  <a href="progress.html"><i class="fa-solid fa-chart-bar"></i> Progress</a>
+</div>
+
+<section class="page-hero">
+  <div class="container page-hero-content">
+    <div class="tag"><i class="fa-solid fa-robot"></i> Robotics & Nanotechnology</div>
+    <h1>Robotics, Automation & <span class="gradient-text">Nanotechnology</span></h1>
+    <p>From industrial robots to nano-medicines — understand these frontier technologies for UPSC Science & Technology.</p>
+    <div class="page-hero-actions">
+      <a href="#robotics" class="btn btn-primary"><i class="fa-solid fa-robot"></i> Explore Robotics</a>
+      <button class="btn btn-outline" data-bm="robotics-nano-page" data-bm-title="Robotics & Nanotechnology" data-bm-url="robotics.html"><i class="fa-regular fa-bookmark"></i> Bookmark</button>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="content-layout">
+      <aside class="sidebar">
+        <div class="sidebar-title">Contents</div>
+        <a class="sidebar-link" href="#robotics"><i class="fa-solid fa-robot"></i> Robotics</a>
+        <a class="sidebar-link" href="#automation"><i class="fa-solid fa-gears"></i> Industrial Automation</a>
+        <a class="sidebar-link" href="#future-robots"><i class="fa-solid fa-microchip"></i> Future Tech</a>
+        <a class="sidebar-link" href="#nano"><i class="fa-solid fa-atom"></i> Nanotechnology</a>
+        <a class="sidebar-link" href="#nano-apps"><i class="fa-solid fa-heart-pulse"></i> Nano Applications</a>
+        <a class="sidebar-link" href="#rn-pyqs"><i class="fa-solid fa-circle-question"></i> PYQs</a>
+        <div style="margin-top:1.5rem;border-top:1px solid var(--border);padding-top:1.25rem">
+          <a href="quiz.html" class="btn btn-primary btn-sm" style="width:100%;justify-content:center"><i class="fa-solid fa-circle-question"></i> Take Quiz</a>
+        </div>
+      </aside>
+
+      <div>
+        <div id="robotics" class="concept-card reveal">
+          <h3><div class="concept-icon" style="background:linear-gradient(135deg,#f59e0b,#ef4444)"><i class="fa-solid fa-robot" style="color:#fff"></i></div>Robotics — Overview</h3>
+          <div class="info-box key">
+            <div class="info-box-title"><i class="fa-solid fa-key"></i> Key Concepts</div>
+            <ul>
+              <li>Robotics = interdisciplinary field combining mechanical engineering, AI, electrical engineering</li>
+              <li><strong>Robot</strong> — programmable machine that carries out series of actions automatically</li>
+              <li>Types: Industrial, Service, Medical, Military, Space, Social robots</li>
+              <li>India's robotics market growing at 20% CAGR; automotive sector largest user</li>
+              <li><strong>Industry 4.0</strong> — 4th industrial revolution using AI, IoT, robotics, big data</li>
+            </ul>
+          </div>
+          <div class="robot-type-grid">
+            <div class="robot-box"><div class="robot-icon">🏭</div><h5>Industrial Robots</h5><p>Welding, painting, assembly in automobile plants. 6-axis articulated arms. Toyota, Maruti factories use them extensively.</p></div>
+            <div class="robot-box"><div class="robot-icon">🦾</div><h5>Collaborative Robots (Cobots)</h5><p>Work alongside humans safely; built-in force sensors stop on human contact. Small and medium enterprise applications.</p></div>
+            <div class="robot-box"><div class="robot-icon">🏥</div><h5>Medical Robots</h5><p>Da Vinci surgical robot — minimally invasive surgery; precise incisions. Rehabilitation robots for physiotherapy.</p></div>
+            <div class="robot-box"><div class="robot-icon">🚁</div><h5>Unmanned Systems (Drones)</h5><p>UAVs for surveillance, delivery (Zomato, Amazon trials), agriculture spraying, disaster management, border patrol.</p></div>
+          </div>
+          <button class="btn btn-outline btn-sm mark-complete-btn" data-topic="robotics-overview" style="margin-top:.75rem"><i class="fa-regular fa-circle-check"></i> Mark as Read</button>
+        </div>
+
+        <div id="automation" class="concept-card reveal">
+          <h3><div class="concept-icon" style="background:linear-gradient(135deg,#7c3aed,#06b6d4)"><i class="fa-solid fa-gears" style="color:#fff"></i></div>Industrial Automation & Industry 4.0</h3>
+          <div class="flowchart">
+            <div class="flow-step" style="background:rgba(59,95,212,0.1);border-color:var(--primary-light)">Industry 1.0 — Steam power (1760s) → Mechanization</div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-step" style="background:rgba(124,58,237,0.1);border-color:var(--accent)">Industry 2.0 — Electricity (1870s) → Mass production, assembly lines</div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-step" style="background:rgba(6,182,212,0.1);border-color:var(--neon)">Industry 3.0 — Electronics/IT (1960s) → Automation, computers, PLCs</div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-step" style="background:rgba(16,185,129,0.1);border-color:var(--success)">Industry 4.0 — AI+IoT+Robotics (NOW) → Smart factories, cyber-physical systems</div>
+          </div>
+          <div class="info-box note" style="margin-top:1.25rem">
+            <div class="info-box-title"><i class="fa-solid fa-india"></i> India's Automation Policy</div>
+            <ul>
+              <li>Production Linked Incentive (PLI) scheme drives automation in 14 sectors</li>
+              <li>DRDO's autonomous robots — surveillance bots for borders, mine detection robots</li>
+              <li>IT sector automation — RPA (Robotic Process Automation) replacing repetitive tasks</li>
+              <li>Challenge: Job displacement — need for re-skilling (India's demographic dividend at risk)</li>
+            </ul>
+          </div>
+          <button class="btn btn-outline btn-sm mark-complete-btn" data-topic="robotics-automation" style="margin-top:.75rem"><i class="fa-regular fa-circle-check"></i> Mark as Read</button>
+        </div>
+
+        <div id="future-robots" class="concept-card reveal">
+          <h3><div class="concept-icon" style="background:linear-gradient(135deg,#06b6d4,#10b981)"><i class="fa-solid fa-microchip" style="color:#fff"></i></div>Future Technologies</h3>
+          <div class="grid-2" style="gap:.75rem">
+            <div class="info-box key"><div class="info-box-title"><i class="fa-solid fa-person-walking"></i> Humanoid Robots</div><ul><li>Boston Dynamics Atlas, Tesla Optimus — bipedal robots</li><li>Can navigate uneven terrain, handle objects</li><li>Sophia (Hanson Robotics) — first robot with citizenship (Saudi Arabia)</li></ul></div>
+            <div class="info-box note"><div class="info-box-title"><i class="fa-solid fa-link"></i> Internet of Things (IoT)</div><ul><li>Everyday devices connected to internet and each other</li><li>Smart home, smart city, precision agriculture, industrial monitoring</li><li>India's Smart Cities Mission uses IoT — 100 smart cities planned</li></ul></div>
+            <div class="info-box success"><div class="info-box-title"><i class="fa-solid fa-vr-cardboard"></i> Metaverse & XR</div><ul><li>AR (Augmented Reality) + VR (Virtual Reality) + MR = XR (Extended Reality)</li><li>Applications: Training simulations, telemedicine, remote work, education</li></ul></div>
+            <div class="info-box warning"><div class="info-box-title"><i class="fa-solid fa-computer"></i> Quantum Computing</div><ul><li>Uses quantum bits (qubits) — superposition + entanglement</li><li>India's National Quantum Mission (2023) — ₹6,003 crore; 50-1000 qubit computers by 2031</li></ul></div>
+          </div>
+          <button class="btn btn-outline btn-sm mark-complete-btn" data-topic="future-tech" style="margin-top:.75rem"><i class="fa-regular fa-circle-check"></i> Mark as Read</button>
+        </div>
+
+        <div id="nano" class="concept-card reveal">
+          <h3><div class="concept-icon" style="background:linear-gradient(135deg,#8b5cf6,#06b6d4)"><i class="fa-solid fa-atom" style="color:#fff"></i></div>Nanotechnology — Basics</h3>
+          <div class="info-box key">
+            <div class="info-box-title"><i class="fa-solid fa-key"></i> What is Nanotechnology?</div>
+            <ul>
+              <li>Science of manipulating matter at scale of <strong>1–100 nanometres (nm)</strong></li>
+              <li>1 nanometre = 10⁻⁹ metres = 1 billionth of a metre</li>
+              <li>At nano scale, materials exhibit new properties (optical, electrical, magnetic)</li>
+              <li>Term coined by Norio Taniguchi (1974); Richard Feynman's "There's Plenty of Room at the Bottom" (1959) — seminal talk</li>
+            </ul>
+          </div>
+          <h4 style="margin:1.25rem 0 .75rem">Scale Comparison</h4>
+          <div class="nano-scale">
+            <div class="nano-item"><div class="nano-bar" style="height:20px;background:#e5e7eb"></div><div class="nano-label">Human Hair</div><div class="nano-val">80,000 nm</div></div>
+            <div class="nano-item"><div class="nano-bar" style="height:45px;background:#93c5fd"></div><div class="nano-label">Red Blood Cell</div><div class="nano-val">6,000–8,000 nm</div></div>
+            <div class="nano-item"><div class="nano-bar" style="height:70px;background:#818cf8"></div><div class="nano-label">Bacteria</div><div class="nano-val">1,000–2,000 nm</div></div>
+            <div class="nano-item"><div class="nano-bar" style="height:100px;background:#a855f7"></div><div class="nano-label">Virus</div><div class="nano-val">10–300 nm</div></div>
+            <div class="nano-item"><div class="nano-bar" style="height:140px;background:linear-gradient(to top,var(--primary-light),var(--neon))"></div><div class="nano-label">DNA</div><div class="nano-val">~2.5 nm width</div></div>
+          </div>
+          <div class="info-box note">
+            <div class="info-box-title"><i class="fa-solid fa-gem"></i> Key Nanomaterials</div>
+            <ul>
+              <li><strong>Carbon Nanotubes (CNT)</strong> — stronger than steel; excellent electrical conductor; used in electronics, composites</li>
+              <li><strong>Graphene</strong> — single layer of carbon atoms; thinnest material; harder than diamond; used in batteries, sensors</li>
+              <li><strong>Quantum Dots</strong> — semiconductor nanocrystals; size-tunable color emission; used in displays (QLED TVs), medical imaging</li>
+              <li><strong>Silver Nanoparticles</strong> — antimicrobial; used in wound dressings, water purification, food packaging</li>
+            </ul>
+          </div>
+          <button class="btn btn-outline btn-sm mark-complete-btn" data-topic="nano-basics" style="margin-top:.75rem"><i class="fa-regular fa-circle-check"></i> Mark as Read</button>
+        </div>
+
+        <div id="nano-apps" class="concept-card reveal">
+          <h3><div class="concept-icon" style="background:linear-gradient(135deg,#10b981,#8b5cf6)"><i class="fa-solid fa-heart-pulse" style="color:#fff"></i></div>Nanotechnology Applications</h3>
+          <div class="grid-2" style="gap:.75rem">
+            <div style="background:var(--bg-alt);border-radius:var(--radius-sm);padding:1.1rem;border:1px solid var(--border)"><strong style="font-size:.88rem">🏥 Nanomedicine</strong><ul style="margin-top:.5rem;padding-left:1rem"><li style="font-size:.8rem;color:var(--text-muted);list-style:disc;margin-bottom:.2rem">Targeted drug delivery — nanoparticles deliver drugs directly to cancer cells</li><li style="font-size:.8rem;color:var(--text-muted);list-style:disc;margin-bottom:.2rem">Nano-biosensors for early disease detection</li><li style="font-size:.8rem;color:var(--text-muted);list-style:disc">mRNA nanoparticles in COVID vaccines (Pfizer)</li></ul></div>
+            <div style="background:var(--bg-alt);border-radius:var(--radius-sm);padding:1.1rem;border:1px solid var(--border)"><strong style="font-size:.88rem">⚡ Energy</strong><ul style="margin-top:.5rem;padding-left:1rem"><li style="font-size:.8rem;color:var(--text-muted);list-style:disc;margin-bottom:.2rem">Nano-enhanced solar cells (perovskite nanocrystals)</li><li style="font-size:.8rem;color:var(--text-muted);list-style:disc;margin-bottom:.2rem">Graphene supercapacitors for fast-charging batteries</li><li style="font-size:.8rem;color:var(--text-muted);list-style:disc">Nano-coatings for thermal insulation</li></ul></div>
+            <div style="background:var(--bg-alt);border-radius:var(--radius-sm);padding:1.1rem;border:1px solid var(--border)"><strong style="font-size:.88rem">🌾 Agriculture</strong><ul style="margin-top:.5rem;padding-left:1rem"><li style="font-size:.8rem;color:var(--text-muted);list-style:disc;margin-bottom:.2rem">Nano-fertilizers — slow release, less runoff, higher absorption</li><li style="font-size:.8rem;color:var(--text-muted);list-style:disc;margin-bottom:.2rem">Nano-pesticides — targeted action, lower environmental impact</li><li style="font-size:.8rem;color:var(--text-muted);list-style:disc">Nano-sensors for soil & water quality monitoring</li></ul></div>
+            <div style="background:var(--bg-alt);border-radius:var(--radius-sm);padding:1.1rem;border:1px solid var(--border)"><strong style="font-size:.88rem">🧹 Water Purification</strong><ul style="margin-top:.5rem;padding-left:1rem"><li style="font-size:.8rem;color:var(--text-muted);list-style:disc;margin-bottom:.2rem">Nano-filters remove bacteria, viruses, heavy metals</li><li style="font-size:.8rem;color:var(--text-muted);list-style:disc;margin-bottom:.2rem">TiO₂ nanoparticles — photocatalytic degradation of pollutants in sunlight</li><li style="font-size:.8rem;color:var(--text-muted);list-style:disc">More efficient than conventional RO membranes</li></ul></div>
+          </div>
+          <div class="info-box note">
+            <div class="info-box-title"><i class="fa-solid fa-india"></i> India's Nano Mission</div>
+            <ul>
+              <li>Nano Science &amp; Technology Mission (2007) — DST-led, ₹1,000 crore; 50+ nano research centres</li>
+              <li>India ranks in top 5 nations by nano science research publications</li>
+              <li>IIT Bombay, IISc Bangalore — leading nano research institutions</li>
+            </ul>
+          </div>
+          <button class="btn btn-outline btn-sm mark-complete-btn" data-topic="nano-apps" style="margin-top:.75rem"><i class="fa-regular fa-circle-check"></i> Mark as Read</button>
+        </div>
+
+        <div id="rn-pyqs" class="concept-card reveal">
+          <h3><div class="concept-icon" style="background:linear-gradient(135deg,#7c3aed,#a855f7)"><i class="fa-solid fa-circle-question" style="color:#fff"></i></div>Previous Year Questions</h3>
+          <div class="pyq-item"><div class="year">UPSC Prelims 2022</div><p>Consider statements on Graphene: 1) It is a single layer of carbon atoms. 2) It is harder than diamond. 3) It is formed naturally in abundance. Which are correct?</p><div class="ans"><strong>Answer:</strong> Statements 1 & 2 — Graphene is world's thinnest & strongest material; harder than diamond; but not found in abundance naturally</div></div>
+          <div class="pyq-item"><div class="year">UPSC Prelims 2021</div><p>Carbon Nanotubes are used in which of the following? 1) Drug delivery 2) Smart textiles 3) Water desalination. Which are correct?</p><div class="ans"><strong>Answer:</strong> All three — CNTs have applications in medicine (drug delivery), functional textiles, and nano-filtration for water</div></div>
+          <div class="pyq-item"><div class="year">UPSC Prelims 2020</div><p>India's National Quantum Mission aims to develop how many logical qubits?</p><div class="ans"><strong>Answer:</strong> 50-1,000 qubits physical and 50 logical qubits within 8 years (2023-2031); budget ₹6,003 crore</div></div>
+          <div style="text-align:right;margin-top:1.25rem"><a href="quiz.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-circle-question"></i> Practice More</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div id="search-overlay"><div class="search-box"><div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem"><i class="fa-solid fa-search" style="color:var(--text-muted)"></i><input id="search-input" type="text" placeholder="Search topics…"/><button class="btn-icon search-close"><i class="fa-solid fa-xmark"></i></button></div><div id="search-results"></div></div></div>
+<footer><div class="container"><div class="footer-bottom"><a href="index.html" class="nav-logo"><div class="nav-logo-icon"><i class="fa-solid fa-atom"></i></div><span>SciTech UPSC</span></a><div style="display:flex;gap:1rem"><a href="energy.html" class="btn btn-outline btn-sm"><i class="fa-solid fa-arrow-left"></i> Energy</a><a href="health.html" class="btn btn-primary btn-sm">Health <i class="fa-solid fa-arrow-right"></i></a></div></div></div></footer>
+<script src="script.js"></script>
+</body></html>
